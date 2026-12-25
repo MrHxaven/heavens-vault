@@ -1,0 +1,15 @@
+# yours: updates never touch these
+/My Corrections.md
+/My Work/
+/.obsidian/workspace*.json
+/.trash/
+/tools/vfx-viewer/ratings.json*
+/tools/vfx-viewer/shelf.json*
+/tools/vfx-viewer/prints.json
+/tools/vfx-viewer/bin/*
+/tools/vfx-viewer/modules/*
+/tools/vfx-viewer/cache/**
+/tools/vfx-viewer/out/*
+!keep.txt
+!/tools/vfx-viewer/cache/*/
+__pycache__/

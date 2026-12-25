@@ -1,0 +1,1 @@
+{ "layers": [ { "shape": "flow", "scale": 3, "stretch": 5, "cut": 0.42, "sharp": 4 }, { "shape": "flow", "width": 0.25, "cut": 0.1, "sharp": 1.4, "alpha": 0.6 } ] }

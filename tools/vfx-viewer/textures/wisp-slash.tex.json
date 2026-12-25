@@ -1,0 +1,1 @@
+{ "layers": [ { "shape": "slash", "arc": 230, "width": 0.4, "inside": 1.6, "warp": 0.08, "warpScale": 4, "eat": 0.42, "eatScale": 5 }, { "shape": "slash", "arc": 220, "width": 0.1 } ] }

@@ -1,0 +1,1 @@
+{ "layers": [ { "shape": "spark", "size": 0.98, "width": 0.12, "warp": 0.5, "warpScale": 6 }, { "shape": "glow", "size": 0.4, "alpha": 0.7 } ] }

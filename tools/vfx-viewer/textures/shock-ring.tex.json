@@ -1,0 +1,1 @@
+{ "layers": [ { "shape": "ring", "size": 0.78, "width": 0.2, "power": 1.2, "warp": 0.16, "warpScale": 5 }, { "shape": "ring", "size": 0.8, "width": 0.05 }, { "shape": "smoke", "mix": "times", "scale": 5, "size": 3, "cut": 0.2, "sharp": 3 } ] }

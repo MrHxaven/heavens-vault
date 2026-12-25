@@ -1,0 +1,252 @@
+---
+tags: [vfx, technique]
+---
+# Slash Techniques
+
+This page also includes other effect types. Browse Technique map by topic.
+
+Tricks from the slash study. Design notes, not rules, until you approve them.
+
+- Make an explosion monochrome (white, grey `747474`, black) and keep the element colour on few layers (Boom: 30 of 126), so a recolour is one script pass. _(EX-01 Ember Shock Blast)_
+- Use a 3-layer flash: a starburst at Brightness 25 (life < 0.1 s), a FacingCamera flash (life 0.05 s), and a black-disc ring tinted to the element at Brightness 100 (life 0.14 s). _(EX-01 Ember Shock Blast)_
+- Stack the shock rings as grey with LightEmission 1 alternating with black with LightEmission 0: soft white rings with dark edges that read on any map. _(EX-01 Ember Shock Blast)_
+- Cartoon smoke: white puff flipbooks with LightEmission 0, high speed (30–300) and high Drag (10–27), plus one long-life copy (3–4.6 s) to linger. _(EX-01 Ember Shock Blast)_
+- Give the floor its own attachment: dark grey rings, one ring with LightEmission -2 to darken the ground, and an 8x8 dark smoke racing outward. _(EX-01 Ember Shock Blast)_
+- Glowing cracks are the crack texture at Brightness 100 in the element colour, with a black copy on top, life 2. _(EX-01 Ember Shock Blast)_
+- A pure white-and-black slam reads as heavy with no colour at all. Black shards beside white shards, and black cracks under white rings. _(EX-02 White Axe Slam)_
+- Impact flipbooks at Brightness 155 with LightEmission -5: bright but solid, with no additive wash. _(EX-02 White Axe Slam)_
+- Put a short downward wisp (life 0.19, Drag 27) on an attachment high above the hit to sell the weapon coming down. _(EX-02 White Axe Slam)_
+- The ground scar is a crack texture plus a crater splat, both black, life 3: the last thing to fade. _(EX-02 White Axe Slam)_
+- Smoke that lives long (2–8 s) should use a looping flipbook so it keeps moving. _(EX-02 White Axe Slam)_
+- For the up-blast, use vertical mesh tweens with Exponential Out, staggered by duration (0.3 / 0.5 / 1.7 / 2 s), not by delay. _(EX-02 White Axe Slam)_
+- A long crystal or lightning hold after a short X flash makes a magic hit feel like it leaves something behind. _(EX-03 Violet Crystal Burst)_
+- Gold lightning (Brightness 10–15) inside an orange fireball adds energy without another colour. _(EX-04 Golden Fireball Blast)_
+- Use dark red crescents with negative LightEmission beside bright ones (Brightness 35) for a blood or crimson look that doesn't wash out to pink. _(EX-05 Crimson Petal Impact)_
+- Cooling: hot white, then red, then black with orange cracks, then smudge. This is a lava or heat cue that needs no extra parts. _(EX-06 Magma Crack Burst)_
+- Many air-wave particles (×110) make a wide, soft ring that reads as range without a mesh. _(EX-07 Red Air Ring Blast)_
+- A small hit needs only flash, sparks and one puff: about 23 layers and under 0.6 s. _(EX-08 Small Fire Pop)_
+- An air dome built from Brightness 0 layers is shape without glow. Pair it with a few bright crescents to show the element. _(EX-09 Blue Air Dome)_
+- Black outline rings and black smoke under a bright colour burst keep a firework readable against the sky. _(EX-10 Twin Firework Pop)_
+- The charge-up shrinks a star before the burst (big, then small, then big). The pause is what sells the burst. _(EX-11 Pink Star Burst)_
+- The size comes from long lifetimes and many mid-bright fire layers (Brightness 5–8), not a brighter flash; Brightness 20 is enough for the flash. _(EX-12 Mushroom Nuke Blast)_
+- Make a hit read dark and heavy: fade every layer from bright to near-black (`11081d`) at LightEmission 0, instead of making it glow white. _(HT-01 Violet Shard Hit)_
+- Split a hit into a core flash (no speed, life ≤0.13), a directed spray (one direction, small spread) and a flat dust disc (`spread 180,0`). The spray is what tells the player which way the hit went. _(HT-01 Violet Shard Hit)_
+- For instant speed lines, use speed 100–500 with Drag ~100 and life ≤0.12: they shoot out and stop dead. _(HT-01 Violet Shard Hit)_
+- Build the windup into the hit: a small cue at 0 s and the main burst at ~0.25–0.3 s, so the player sees the hit coming. _(HT-02 Crimson Void Welt)_
+- Make a "void" centre with negative LightEmission (-3) and a high Brightness: the middle darkens and only the coloured rim shows. _(HT-02 Crimson Void Welt)_
+- Cross 2–3 copies of one layered slash stack at different angles for a cross-slash, each layer with its own tint (black under, dark red, pink on top). _(HT-02 Crimson Void Welt)_
+- For a radial spark spray, place 8 invisible Parts in a ring facing out with `dir=Back` emitters, instead of using one Sphere-shaped emitter. _(HT-02 Crimson Void Welt)_
+- Put camera shake on the same delay as the burst so the screen jolts on the hit frame. _(HT-02 Crimson Void Welt)_
+- Kit size curve: start at 0, peak at 20% of life, end at 0. Each spark grows then shrinks, so the burst feels soft even in 0.3 s. _(HT-03 Blade Crash)_
+- Use an icon texture (shield, cross) as the centre of a status hit. The player reads the outcome instantly. _(HT-04 Block)_
+- Show a break by splitting the icon: two half-textures, each emitted with a little speed. _(HT-05 Block Break)_
+- Keep a white base hit, then make each hit type by recolouring it and adding one signature layer (shield, ring, star). _(HT-06 Normal Hit)_
+- Give the best outcome (parry) the most layers and the brightest colour, so it feels like a reward. _(HT-07 Parry)_
+- Make an upgraded version of a hit by doubling its icon (a sharp copy over a soft, bigger copy) and adding a jagged first flash. _(HT-08 Perfect Block)_
+- Make a "strong" version of a hit by adding a star layer and more particles (×15 instead of ×10). _(HT-09 Power Hit)_
+- For blood or any liquid, use LightEmission 0 and Brightness 1 with a dark red, and spray along one line by rotating the attachment. _(HT-10 Sword Hit)_
+- A one-frame flash (life ~0.03 s) at full size reads as a hard "pop" before the shapes grow. _(HT-11 White Smoke Impact)_
+- Mix two kinds of smoke: one flying out fast and one sitting still and big. The impact keeps a body after the burst. _(HT-11 White Smoke Impact)_
+- Make a centre shape pulse with a zig-zag size curve (big → small → bigger → small) in one particle. It reads as a punchy double-beat. _(HT-12 Orange Cross Burst)_
+- Add a black copy of the spark layer for contrast. _(HT-12 Orange Cross Burst)_
+- Two spark colours (red + blue) from the same texture make a light, toy-like hit without extra textures. _(HT-13 Star Spark Pop)_
+- For a jump: a start burst and a longer end burst of the same kit. _(PS-01 Grey Jump Gust)_
+- Pair each bright wind ring with one negative-light ring so it reads on light and dark maps. _(PS-01 Grey Jump Gust)_
+- A looping orb = rays + ring + spinning crescents on one attachment, plus a strong PointLight for the floor glow. _(PS-02 Ember Ring Orb)_
+- Lay one kit on several thin rotated Parts to draw a pattern on the floor. _(PS-03 Crimson Web Cleave)_
+- Extreme negative LightEmission (-12 to -35) keeps red slashes deep and dark-edged. _(PS-03 Crimson Web Cleave)_
+- A heal pop: bright burst flipbook + leaf flipbook spray + white twin layers, all under 0.5 s. _(PS-04 Green Leaf Swirl)_
+- Build a combo as one effect: put each hit's kit on its own Part along the path and step them with EmitDelay (0, 0.3, 0.7, 1.0). _(PS-05 Dusk Dash Combo)_
+- A rich beam = 4–6 Beams on the same two attachments with different tiling textures and colour sequences. _(PS-06 Prism Cone Beam)_
+- A death fade: emit from a body-sized box, tumbling flipbook, long life, warm colours. Change the texture (ash, petals, pixels) for other deaths. _(PS-07 Ember Paper Fade)_
+- A cast pulse: two or three ring flipbooks + fast specs + one white flare. _(PS-08 Violet Gravity Pulse)_
+- A rune strike: flat rune + crack + ash decals (life ~1.5) under a fast flash and rings. _(PS-09 Azure Rune Strike)_
+- Hide the 25-stud Part (Transparency 1) before use. _(PS-09 Azure Rune Strike)_
+- Fire one kit three times with stepped delays for a triple strike. _(PS-10 Azure Rune Burst)_
+- One lightning flipbook at four speed bands makes a strike with depth. _(PS-11 Violet Bolt Strike)_
+- A pillar = several Beam sets around the base, each with 2–3 tiling textures. _(PS-12 Violet Flame Pillar)_
+- Hide the 28-stud ball before use. _(PS-12 Violet Flame Pillar)_
+- A body aura: copy one small kit onto each limb rather than one big emitter on the torso. _(PS-13 Ember Body Aura)_
+- A star circle: text ring + constellation flipbook in a contrasting warm tint. _(PS-14 Violet Star Circle)_
+- Magic circles: ask magic or normal circle (P-210). _(PS-14 Violet Star Circle)_
+- A beam = 2–3 Beams + a fast-spinning crescent ring at the muzzle + squashed flipbooks flowing along the beam. _(PS-15 Jade Beam Blast)_
+- Converging sparks = negative speed. _(PS-16 Jade Sphere Charge)_
+- Start a charge with a short burst in a contrasting colour. _(PS-16 Jade Sphere Charge)_
+- A lock-on box from one corner texture repeated on four corner attachments. _(PS-17 Amber Lock-On Core)_
+- An outline aura: invisible shell Parts around each limb + surface emission. _(PS-18 Blue Glitch Aura)_
+- A heavy slam: a white crack decal with a black copy under it, long life, plus very fast debris and smoke with short life. _(PS-19 Azure Thunder Slam)_
+- Put dark navy copies under bright blue layers so a blue hit reads on any floor. _(PS-20 Indigo Burst Hit)_
+- Slanted bar Parts with dots on them give a cross of spikes around an orb. _(PS-21 Blue Water Orb)_
+- Water sheets from stacked curved Beams with different water textures. _(PS-22 Blue Waterfall)_
+- Face it to the camera or add a second sheet at an angle; it is a thin line edge-on. _(PS-22 Blue Waterfall)_
+- A dual element: one small hand kit, recoloured per hand, with a matching PointLight. _(PS-23 Fire and Ice Hands)_
+- Tall flame wisps on a body from curved Beams with a wavy smoke texture. _(PS-24 Blue Spirit Aura)_
+- Glowing eyes from a small looping flipbook on a face attachment. _(PS-24 Blue Spirit Aura)_
+- Black twin layers (more black than red) make a red slash look dark and heavy. _(PS-25 Crimson Ground Slash)_
+- A high flipbook frame rate (60–150 fps Loop) makes lightning flicker. _(PS-26 Violet Spark Shot)_
+- One kit twice: flat on the floor and facing the camera on the body. _(PS-27 Water Bubble Pop)_
+- A directional punch: very fast fire flipbooks (speed 200–750) in one direction, a ring set at the fist. _(PS-28 Ember Punch Rush)_
+- Make a white-hot core from one colour at LightEmission 1: overlapping additive layers turn white on their own. _(PR-01 Azure Comet Lance)_
+- Build a pointed tip from 4 flat cone beams rolled 0/90/180/-90 degrees around the flight axis. _(PR-01 Azure Comet Lance)_
+- Fake lightning or speed lines with curved (CurveSize ±2.5) soft-smoke beams instead of lightning textures. _(PR-01 Azure Comet Lance)_
+- Tint rainbow lens flares white for a halo with only a hint of colour. _(PR-01 Azure Comet Lance)_
+- Build a long projectile from FaceCamera beams along one part, LightEmission 0, tapering to 0 width at the back. _(PR-02 Crimson Lightning Spear)_
+- Keep the point's shape with a static (TextureSpeed 0) flame-cone beam; scroll only the body. _(PR-02 Crimson Lightning Spear)_
+- Put a wide dark beam (navy or black) behind the whole projectile, scrolling the opposite way, for contrast. _(PR-02 Crimson Lightning Spear)_
+- Use several different toon-lightning flipbooks at once so the crackle never repeats. _(PR-02 Crimson Lightning Spear)_
+- Lock the head stack; leave only the sparks unlocked to mark the path. _(PR-02 Crimson Lightning Spear)_
+- Unlocked mist particles become the trail by themselves; no Trail object is needed. _(PR-09 Blue Triple Darts)_
+- One part can hold both flight (Enabled layers) and burst (off layers with EmitCount). In the game the impact is a separate effect (P-209), so use this only for a demo or test. _(PR-10 Water Orb Burst)_
+- Get a rainbow from one layer's ColorSequence instead of one layer per colour. _(PR-13 Gold Rainbow Ball)_
+- One small ball recipe (2 emitters + 2 trails) recolours into a whole set (Gold Rainbow Ball, Blue Spark Ball). _(PR-13 Gold Rainbow Ball)_
+- Ramp each fire layer's colour white → violet → deep purple so the flames cool as they trail. _(PR-14 Magenta Spark Ball)_
+- A locked, short-lived (0.1–0.3 s) glow + flare stack on the core flickers like a live energy source. _(PR-14 Magenta Spark Ball)_
+- Many curved beams around a falling mesh make an energy shell (CurveSize bends each one into an arc). _(PR-19 Violet Rock Meteor)_
+- Hand the colour from bright violet to black smoke as it lands, so the impact reads as the energy burning off. _(PR-19 Violet Rock Meteor)_
+- One flare texture stacked three times with different speeds and sizes gives a flickering core without a flipbook. _(PS-29 Blue Ring Detonation)_
+- A -10 LightEmission speck layer to keep a blue blast readable on bright maps. _(PS-29 Blue Ring Detonation)_
+- The black-plus-red mix of one flipbook for a dark power hit at hand scale. _(PS-30 Red Black Flash Hands)_
+- Black + colour twin of every flame flipbook: a cheap "dark fire" look. _(PS-31 Blue Arise Flames)_
+- Proof that the black/colour flame pairing recolours cleanly. _(PS-32 Purple Arise Flames)_
+- Two-layer lock-on: outer shrinks, inner grows. Lay it flat as a floor target marker. _(PS-33 Red Lock-On Reticle)_
+- Building a mark from two long parts so emitters spread along each arm. _(PS-34 White X Mark Burst)_
+- Bright/negative/black triple of one lightning flipbook. _(PS-35 Violet Corruption Spark)_
+- Very short (0.04 s) large flashes layered over lightning for a hit read. _(PS-36 Violet Shock Eye)_
+- A Loop flipbook (`blades`) for a spinning edge instead of RotSpeed. _(PS-37 Violet a unit Portal)_
+- The fixed version: use this one (or FX-0182) as the base. _(PS-38 Crimson a unit Portal)_
+- Colour drift over a portal's life (purple → blue) makes it feel alive without new textures. _(PS-39 Prism a unit Portal)_
+- Very negative LightEmission on a bright colour for an inky outline look. _(PS-40 Cyan Cursed Hit)_
+- Study EX-04 first; this is the same kit with duplicates. Too heavy to use whole (267 emitters). _(PS-41 Orange Fireball Mega Blast)_
+- Dense dull-orange embers (not yellow) for a parry spark that does not blind. _(PS-42 Ember Parry Burst)_
+- A ring of 20 short beams for a flame wall; tone it down (owner: "a little too much"). _(PS-43 Blue Rising Ring)_
+- Same as FX-0203. _(PS-44 Red Rising Ring)_
+- Complementary blue/orange pairs on one line read clearly at a distance. _(PS-45 Blue Orange Line Burst)_
+- Negative-light slashes inside bright fire: the slashes stay readable inside the glow. _(PS-46 Crimson Slash Explosion)_
+- Dark colours with LightEmission 0 for a portal that reads as a hole, not a light. _(PS-47 Dusk Twirl Portal)_
+- Beam study only (owner). Do not use this colour: pale gold reads as yellow smoke (N-012). _(PS-48 Gold Spark Breath)_
+- Alternating two colours across copies of one ring for a flickering two-tone pulse. _(PS-49 Pink Overdrive Pulse)_
+- Very high LightEmission to whiten a saturated colour in the centre while edges stay coloured. _(PS-50 Violet Pillar Glow)_
+- Small, cheap fire ring (5 emitters). _(PS-51 Red Burn Ring)_
+- A small loop swirl for a pickup or minor portal. _(PS-52 Violet Galaxy Swirl)_
+- A one-emitter slash layer to add to other effects (P-212). _(PS-53 Violet Streak Slash)_
+- Water hit kit, see Water Punch Ring and Water Slash Hit. _(PS-54 Water Barrage Hit)_
+- Bubbles (2x2) plus streaks give water a different read from fire sparks. _(PS-55 Water Punch Ring)_
+- Pair with Water Barrage Hit: same kit, one emitted, one looped. _(PS-56 Water Slash Hit)_
+- Study: a black outline flipbook behind a coloured burst. _(PS-57 Red Cast Shockwave)_
+- Shrinking-to-0 rings for a charge that pulls inward. _(PS-58 Pale Spike Charge)_
+- Orb to star collapse for an end-of-projectile pop. _(PS-59 Blue Orb Flash)_
+- A Loop 8x8 vortex flipbook under random arcs. _(PS-60 Violet Spark Charge)_
+- Concept: a ring hovering above a floor disc as a domain. _(PS-61 Cyan Domain Ring)_
+- Rainbow/flare textures in one colour for a soft magic orb. _(PS-62 Blue Star Orb)_
+- A compact fire hit template (9 layers). _(GD-01 Red Ember Hit)_
+- A floor layer: many white wind rings over a black ash disc. _(GD-02 White Wind Floor Rings)_
+- Size reference for a blood splash; needs a lit scene to judge. _(GD-03 Dark Blood Splat)_
+- White strokes going grey as they fade for a wind or speed ring. _(GD-04 White Swirl Charge)_
+- Long-life flat scorch layers after a pop. _(GD-05 Orange Burn Floor Pop)_
+- Same palette as Gold Spark Breath; use as an electric ground hit. _(GD-06 Gold Lightning Ground Burst)_
+- Little (owner). _(GD-07 Gold Slash Flurry)_
+- The smallest smoke + debris pair (teaching example). _(GD-08 Brown Dust Puff)_
+- Flare layers are too big (bug); the sigil floor + flame ring is the useful part. _(GD-09 Blue Crown Aura Field)_
+- Many short beams on limbs for a clinging flame. _(GD-10 Pink Cursed Energy Aura)_
+- Same as FX-0078. _(GD-11 Cyan Cursed Energy Aura)_
+- Stretched upward `Embed` streaks for a spiky hit. _(GD-12 Red Spike Hit)_
+- Black shockwave behind an orange one. _(GD-13 Red Ember Burst)_
+- A fast-growing crescent cluster for a weapon clash. _(GD-14 White Clash Rings)_
+- A practice fireball (from the owner's "Explosion Practice" folder). _(GD-15 Orange Fire Ball)_
+- Star Loop flipbook bits for a sparkle teleport. _(GD-16 Violet Star Teleport)_
+- High-speed thin streaks for a dash. _(GD-17 Blue Dash Streaks)_
+- A dark (negative light) copy of each slash under the bright one. _(GD-18 Red Crescent M1)_
+- Thin vertical beams for a needle tip. _(GD-19 Red Needle Tip)_
+- The Changli kit's hit; pairs with Red Crescent M1. _(GD-20 Red Shard Pop)_
+- Four stacked trail textures on one projectile; seen moving in the 12-10 refilm (short pink streak). _(GD-21 Red Spark Trail)_
+- The Yinlin kit's M1: same build as Red Crescent M1. _(GD-22 Violet Crescent M1)_
+- A 2x2 PingPong smoke flipbook. _(GD-23 White Dust Slam)_
+- Long-life embers after a short hit. _(GD-24 Violet Ember Scatter)_
+- Same kit as Violet Shock Eye. _(GD-25 Violet Zap Hit)_
+- Looping jab hits for a barrage. _(GD-26 Blue Finger Barrage)_
+- A 0.1 s white impact frame. _(GD-27 White Star Flash)_
+- Note the dust colour (`aa9374`): tan, close to N-012's yellow/brown. _(GD-28 Tan Dust Lightning Ring)_
+- A big power-up pillar. _(GD-29 Magenta Power Pillars)_
+- Same rig as Magenta Power Pillars. _(GD-30 Crimson Power Flames)_
+- A hand charge on a rig. _(GD-31 Purple Cyan Hand Spark)_
+- -10 white splashes for water that darkens. _(GD-32 Blue Water Fist Splash)_
+- Same as FX-0184. _(GD-33 Violet Water Fist Splash)_
+- A one-layer UI-like mark. _(GD-34 Ratio Ruler Mark)_
+- Black + purple dust loops. _(GD-35 Purple Nebula Aura)_
+- A themed Halloween hit. _(GD-36 Pumpkin Flame Burst)_
+- A small guard ring. _(GD-37 Pink Guard Activation)_
+- A red rig aura. _(GD-38 Red Samurai Cut Aura)_
+- A mesh for a tween-driven shockwave. _(GD-39 White Mesh Shockwave)_
+- Long glow for a pickup. _(GD-40 Golden Star Glint)_
+- A lightning orb. _(GD-41 Yellow Lightning Orb)_
+- A halo ring. _(GD-42 White Halo Rings)_
+- Red beam needle. _(GD-43 Red Beam Needles)_
+- A tornado from 48 beams. _(GD-44 Grey Tornado)_
+- Wind crescents for an ult burst. _(GD-45 White Crescent Burst)_
+- A red ring aura. _(GD-46 Abyssal Red Aura)_
+- A fire ring. _(GD-47 Orange Ring Flame Burst)_
+- A dome from 32 beams. _(GD-48 Frozen Dome)_
+- Crescent rings after a burst. _(GD-49 Blue Crescent Burst)_
+- A floor glow. _(GD-50 Blue Electric Floor Glow)_
+- A red orb. _(GD-51 Red Aka Orb)_
+- Same as FX-0294. _(GD-52 Blue Ao Orb)_
+- A pop. _(GD-53 Pink Orb Pop)_
+- A red aura. _(GD-54 Red Body Aura)_
+- Delayed slash. _(GD-55 Red Cross Slash)_
+- A water pop. _(GD-56 Blue Water Pop)_
+- Lens flares. _(GD-57 Warp Lens Flare)_
+- Dash rings. _(GD-58 Wind Ult Dash Rings)_
+- A big slash. _(GD-59 Red Diagonal Big Slash)_
+- A line of cuts. _(GD-60 Red Line Cut Hit)_
+- Three stacked copies of one arc flipbook, each with a different size, transparency, rotation and spin speed. _([[SL-01 Gold Spin Slash]])_
+- Rainbow/chromatic textures tinted dark grey make a subtle prism glint without a coloured stroke. _([[SL-01 Gold Spin Slash]])_
+- A negative LightEmission (-1 to -10) keeps dark colours deep instead of washing out. _([[SL-02 Violet Crescent Slash]])_
+- A black copy of the arc behind it, at low opacity, gives the slash contrast. _([[SL-02 Violet Crescent Slash]])_
+- Lifetime differences stagger the tip shards for free. _([[SL-02 Violet Crescent Slash]])_
+- Small parts placed along the path emit the debris along the arc. _([[SL-02 Violet Crescent Slash]])_
+- Speed with a negative minimum (-100 to 100) sprays both ways along a part. This is good for blade glints. _([[SL-03 Crimson Blade Flare]])_
+- A Disc shape with ShapePartial 0 emits from the ring edge only. _([[SL-03 Crimson Blade Flare]])_
+- Huge speed with huge drag gives an instant burst that freezes in place. Use it for hit sparks and lightning chips. _([[SL-04 Crimson Slash + Hit]])_
+- 0.04 s lifetimes give one-frame speed-line flashes. _([[SL-04 Crimson Slash + Hit]])_
+- A size curve with several peaks makes something twinkle without a flipbook. _([[SL-04 Crimson Slash + Hit]])_
+- The Slash1Sparks bar is one ready "thrust" kit: put it on any arc to turn a slash into a thrust or cross cut. _([[SL-05 White Cross Cut]])_
+- A 90%-transparent copy of a spark layer softens it. _([[SL-05 White Cross Cut]])_
+- Brightness 0 turns any white texture into a black ink layer. _([[SL-06 Navy Ink Slash]])_
+- One arc texture plus its colour-baked twin, layered, gives a two-tone arc. _([[SL-06 Navy Ink Slash]])_
+- Duplicate every layer in two complementary colours for a split-colour hit. _([[SL-07 Prism Burst Hit]])_
+- A colour gradient over a slash's lifetime (blue → orange) makes the arc change as it fades. _([[SL-07 Prism Burst Hit]])_
+- Very high Brightness (555) on a dark texture makes a hot core. _([[SL-07 Prism Burst Hit]])_
+- An X is one slash attachment copied and rotated ±45°. _([[SL-08 Azure X Finisher]])_
+- A long box emitting from its volume makes a dash trail with no Beam or Trail. _([[SL-08 Azure X Finisher]])_
+- High-drag streaks with a long life make a mark that "stays" without a decal. _([[SL-08 Azure X Finisher]])_
+- Build one hit kit, then copy, rotate and delay it for a combo. Scale it ×2 for the finisher. _([[SL-09 White 5-Hit Combo]])_
+- Start the smoke slightly before the arc so the mist is already there when the arc lands. _([[SL-09 White 5-Hit Combo]])_
+- A charge is particles that shrink to 0 while spinning. _([[SL-09 White 5-Hit Combo]])_
+- A 0.3 s EmitDelay on the whole burst lines the flash up with the punch frame, so one kit fits the animation without per-layer timing. _(LF-01 Gale Leaf Double Punch)_
+- Green wind-squiggle flipbooks (12859225448, 12859278620) read as "gale" at punch scale. _(LF-01 Gale Leaf Double Punch)_
+- One neutral white/black/grey blast template plus 3–5 coloured layers on top = a new element's ult blast. The owner already does this three times. _(LF-02 Emerald Gale Stomp)_
+- A long glow-sparkle charge before the white-out makes the hit land harder. _(LF-02 Emerald Gale Stomp)_
+- A black crescent behind a white crescent gives a "dark speed" dash in 2 layers. _(UL-01 Indigo Smoke Crescent Rush)_
+- Theme textures (notes, equalizer ring, halftone) do the work; 11 layers is enough for an ult. _(UL-02 Golden Stage Anthem)_
+- A single cream-gold colour on every layer reads as "holy" without gradients. _(UL-03 Spectral Guardian Cleave)_
+- Triangles (5561954395) stretched and coloured make toon flame tongues. _(UL-04 Cream Dragon Breath Crater)_
+- Same layer duplicated per colour = a multi-element attack. _(UL-04 Cream Dragon Breath Crater)_
+- Glyphs at delay 0 then the whole burst at one shared delay gives a clean "charge then release" with no script. _(UL-05 Azure Crest Starburst)_
+- One colour on all 63 emitters makes it easy to recolour (one value). _(UL-05 Azure Crest Starburst)_
+- See LF-02: neutral template + a few coloured accent layers. _(UL-06 Crimson a unit Dome Flare)_
+- Dark purple `3b0058` specks next to bright `7230ff` flares keeps purple readable on a dark map. _(UL-07 Violet Greatsword Sweep)_
+- Copy one 10-layer "hit point" to several attachments for a multi-hit flurry without timing. _(UL-08 Lilac Lightning Rush)_
+- One colour (`b390ff`) on all 85 layers. _(UL-08 Lilac Lightning Rush)_
+- One slash set re-emitted at new placements every 0.15 s = a flurry for free. _(UL-09 Crimson Mourning Iaido)_
+- White main shapes with red accents and black backings read as "crimson" without going muddy. _(UL-09 Crimson Mourning Iaido)_
+- Black-heavy layers with a few white wind rings on top: "void" without purple. _(UL-10 Void a unit)_
+- Held orbs as Enabled loops for a set time, separate from the burst layers. _(UL-10 Void a unit)_
+- Beams between body attachments (crown, cape, neck) as a temporary "powered" costume. _(UL-11 a unit Crimson Barrage)_
+- One charge kit reused at several scales (bow, path, orb) makes the whole ult feel connected. _(UL-12 Emerald Arrow Storm)_
+- A rune circle on the floor marks where the rain lands. _(UL-12 Emerald Arrow Storm)_
+- A domain can be just two giant smoke particles (black + red), no mesh dome. _(UL-13 Crimson Shrine Domain)_
+- Hundreds of thin streak particles = a slash storm in one layer. _(UL-13 Crimson Shrine Domain)_
+- Vertical white + black line layers together give the "impact frame" flash. _(UL-14 Black Crater Slam)_
+- Proof that one dash-blast kit serves a unit and an enemy with a colour and size change. _(UL-16 White Gale Ring Blast)_
+
+Back to [[Techniques Start Here]]

@@ -1,0 +1,19 @@
+{
+	"vfxforge": 1, "parent": "Workspace", "name": "Comet", "class": "Folder",
+	"children": [
+		{ "name": "Head", "class": "Part", "props": { "CFrame": { "position": [-20, 12, 0] }, "Size": [1, 1, 1], "Shape": "Ball", "Material": "Neon", "Color": "#ffd27a", "Anchored": true, "CanCollide": false },
+			"children": [
+				{ "name": "Top", "class": "Attachment", "props": { "Position": [0, 0.8, 0] } },
+				{ "name": "Low", "class": "Attachment", "props": { "Position": [0, -0.8, 0] } },
+				{ "name": "Tail", "class": "Trail", "props": { "Attachment0": "Comet.Head.Top", "Attachment1": "Comet.Head.Low", "Lifetime": 0.35, "Color": [[0, "#fff1c4"], [1, "#ff5a1f"]], "Transparency": [[0, 0.1], [1, 1]], "WidthScale": [[0, 1], [1, 0]], "LightEmission": 1, "Brightness": 3 } },
+				{ "name": "Glow", "effect": "particle", "values": { "Rate": 30, "Lifetime": 0.3, "Speed": 0, "Size": [[0, 3], [1, 2]], "Transparency": [[0, 0.8], [1, 1]], "Color": "#ff8a2a", "LightEmission": 1, "LockedToPart": true, "Texture": "rbxassetid://17061556158" } },
+				{ "name": "Embers", "effect": "particle", "values": { "Rate": 90, "Lifetime": [0.3, 0.7], "Speed": [1, 4], "SpreadAngle": [180, 180], "Size": [[0, 0.35], [1, 0]], "Color": "#ffb45a", "Brightness": 4, "LightEmission": 1, "Texture": "rbxasset://textures/particles/sparkles_main.dds" } }
+			] },
+		{ "name": "Hit", "class": "Part", "props": { "CFrame": { "position": [12, 1, 0] }, "Size": [1, 1, 1], "Transparency": 1, "Anchored": true, "CanCollide": false },
+			"children": [
+				{ "name": "Flash", "effect": "particle", "values": { "EmitCount": 1, "Enabled": false, "Lifetime": 0.18, "Speed": 0, "Size": [[0, 4], [0.3, 11], [1, 13]], "Transparency": [[0, 0], [1, 1]], "Color": "#ffe2a8", "Brightness": 4, "LightEmission": 1, "Texture": "../textures/impact-flash.tex.json" } },
+				{ "name": "Smoke", "effect": "particle", "values": { "EmitCount": 7, "EmitDelay": 0.04, "Enabled": false, "Lifetime": [0.5, 0.8], "Speed": [6, 14], "Drag": 5, "SpreadAngle": [180, 60], "Rotation": [0, 360], "Size": [[0, 4], [1, 9]], "Transparency": [[0, 0.35], [1, 0.6]], "Color": "#5a2a18", "ZOffset": -1, "FlipbookLayout": "Grid4x4", "FlipbookMode": "OneShot", "Texture": "../textures/smoke-burst.tex.json" } },
+				{ "name": "Sparks", "effect": "particle", "values": { "EmitCount": 40, "EmitDelay": 0.03, "Enabled": false, "Lifetime": [0.4, 0.9], "Speed": [15, 45], "Drag": 4, "SpreadAngle": [80, 80], "Acceleration": [0, -30, 0], "Orientation": "VelocityParallel", "Size": [[0, 0.7], [1, 0]], "Squash": -1, "Color": "#ff9a3a", "Brightness": 6, "LightEmission": 1, "Texture": "rbxasset://textures/particles/sparkles_main.dds" } }
+			] }
+	]
+}

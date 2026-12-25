@@ -1,0 +1,9 @@
+{
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "moon"
+  ],
+  "theme": "obsidian",
+  "cssTheme": "",
+  "accentColor": "#e6d9a6"
+}

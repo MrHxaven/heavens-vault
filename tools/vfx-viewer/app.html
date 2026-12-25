@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VFX Viewer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23141318'/><path d='M16 3l3 10 10 3-10 3-3 10-3-10L3 16l10-3z' fill='%23ffb13b'/></svg>">
+<style>
+	:root { --back: #0e0d11; --panel: #17161c; --raised: #211f28; --line: #312e3a; --text: #f1eff5; --quiet: #a29dae; --gold: #ffb13b; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; color: var(--text); color-scheme: dark }
+	* { box-sizing: border-box } [hidden] { display: none !important }
+	body { margin: 0; height: 100vh; display: grid; grid-template: 1fr auto / 295px minmax(0, 1fr) 270px; background: var(--back); overflow: hidden; user-select: none }
+	aside { background: var(--panel); display: flex; flex-direction: column; min-height: 0; padding: 14px 12px; gap: 10px } aside.left { grid-row: 1 / 3; border-right: 1px solid var(--line) } aside.right { grid-row: 1 / 3; grid-column: 3; border-left: 1px solid var(--line) }
+	h2 { font-size: 13px; font-weight: 600; margin: 0; color: var(--quiet); display: flex; justify-content: space-between; align-items: center }
+	button, select, input { font: inherit; color: inherit; background: var(--raised); border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px }
+	button { cursor: pointer } button:hover:not(:disabled) { background: #2c2935 } button:disabled { opacity: .4; cursor: default }
+	:focus-visible { outline: 2px solid #fff; outline-offset: 1px }
+	.main { background: var(--gold); color: #221500; border-color: transparent; font-weight: 600 } .main:hover:not(:disabled) { background: #ffc263 }
+	.on { border-color: #fff } .bare { background: none; border-color: transparent; padding: 3px 7px; color: var(--quiet) }
+	ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 0; flex: 1; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
+	li { display: flex; align-items: center; gap: 4px; margin-bottom: 2px } li > button:first-child { flex: 1; min-width: 0; text-align: left; background: none; border-color: transparent; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } li > button:first-child:hover { background: var(--raised) } li > button.on:first-child { border-color: #fff; background: var(--raised) }
+	li small { color: var(--quiet) } li .bare { visibility: hidden } li:hover .bare, li .bare:focus-visible { visibility: visible } li.off > button:first-child { color: #6d6878; text-decoration: line-through } li.off .bare, li.solo .bare { visibility: visible }
+	li.group { position: sticky; top: 0; z-index: 1; background: var(--panel) } li.group > button:first-child { padding: 6px 2px 4px; font-size: 13px; font-weight: 600; color: var(--gold) }
+	.sort { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--quiet) } .sort select { flex: 1; min-width: 0; color: var(--text) }
+	main { position: relative; min-width: 0; min-height: 0; background: #000 } canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none } canvas:active { cursor: grabbing }
+	.over { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 6px; color: var(--quiet); pointer-events: none } .over b { color: var(--text); font-size: 18px; font-weight: 600 } .over.busy { background: #000a }
+	.top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 6px; pointer-events: none } .top > * { pointer-events: auto } .top .gap { flex: 1; pointer-events: none }
+	#stages > * { flex: none } #toast { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--raised); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; display: flex; gap: 10px; align-items: center; max-width: 90% }
+	#info { position: absolute; top: 58px; left: 14px; font-size: 13px; font-variant-numeric: tabular-nums; pointer-events: none; text-shadow: 0 1px 3px #000 } #info b { display: block; font-weight: 600 } #info b.new { color: #7dffa8 }
+	#starts { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center; background: #17161ce0; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px } #from { width: 80px }
+	#keys { position: absolute; left: 12px; bottom: 12px; margin: 0; padding: 10px 12px; background: #17161ce0; border: 1px solid var(--line); border-radius: 9px; display: grid; grid-template-columns: auto auto; gap: 5px 12px; font-size: 12px; pointer-events: none } #keys dt { font-weight: 600 } #keys dd { margin: 0; color: var(--quiet) }
+	footer { grid-column: 2; background: var(--panel); border-top: 1px solid var(--line); padding: 10px 14px; display: flex; gap: 10px; align-items: center } #time { font-variant-numeric: tabular-nums; min-width: 98px; color: var(--quiet) }
+	#play { width: 44px; height: 36px; padding: 0; display: grid; place-items: center } #play svg { width: 16px; fill: currentColor }
+	#track { flex: 1; min-width: 60px; height: 34px; position: relative; cursor: pointer; border-radius: 7px; background: var(--raised); overflow: hidden; touch-action: none } #track canvas { position: absolute; inset: 0; cursor: pointer } #head { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; pointer-events: none }
+	.row { display: flex; gap: 6px } .row > * { flex: 1; min-width: 0 } label { display: grid; gap: 3px; color: var(--quiet); font-size: 12px } label input, label select { color: var(--text); font-size: 14px; width: 100% }
+	#rate { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line) } #stars { display: flex } #stars button { background: none; border-color: transparent; padding: 0 4px; font-size: 26px; line-height: 1.2; color: #4b4658 } #stars button.lit { color: var(--gold) }
+	#tags { display: flex; flex-wrap: wrap; gap: 5px } #tags button { font-size: 12px; padding: 3px 8px } textarea { font: inherit; font-size: 13px; color: inherit; background: var(--raised); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; resize: none; width: 100% }
+	li .given { color: var(--gold); font-size: 12px; padding-right: 2px } li .given.old { color: var(--quiet) }
+	#notes { font-size: 12px; color: var(--quiet); max-height: 130px; overflow-y: auto; user-select: text; overflow-wrap: anywhere } #notes p { margin: 0 0 4px }
+	body.dropping main::after { content: "Drop to open"; position: absolute; inset: 10px; border: 2px dashed #fff; border-radius: 12px; display: grid; place-content: center; font-size: 20px; background: #000a }
+</style>
+</head>
+<body>
+<aside class="left">
+	<button id="pick" class="main">Open a file</button><input type="file" id="file" accept=".rbxm,.rbxl,.json" hidden>
+	<div id="inside" hidden style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0"><h2><span id="where"></span><button class="bare" id="done">Close</button></h2><input id="word" placeholder="Find by name" aria-label="Find by name"><ul id="tree"></ul></div>
+	<div id="shelf" style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0"><h2><span>Effects <small id="rated"></small></span><button class="bare" id="next" title="Open the next effect you have not rated, or that changed after your rating">Next unrated</button></h2><label class="sort">Sort <select id="sort"><option value="added">Recently added</option><option value="updated">Recently updated</option><option value="az">A to Z</option><option value="za">Z to A</option></select></label><ul id="list"></ul></div>
+	<div id="setup" hidden style="display:grid;gap:8px"><label>Script <select id="script"></select></label><div class="row"><label>Press keys <input id="press" placeholder="E@0.1"></label><label>Length (s) <input id="length" type="number" min="0.2" max="60" step="0.5"></label></div><button id="again">Play with these</button></div>
+</aside>
+<main>
+	<canvas id="view" width="960" height="540" aria-label="The effect"></canvas>
+	<div class="top"><div class="row" id="stages"></div><span class="gap"></span><button id="own" hidden>Script's camera</button><button id="reset" title="R">Reset view</button><button id="picture">Save picture</button><button id="video">Save video</button></div>
+	<div id="starts" hidden><label for="from">Effect starts at frame</label><input id="from" type="number" value="0" step="1"><button id="here" title="The effect starts at the frame Blender is on now">Now</button></div>
+	<div id="info" hidden><b></b><span></span></div>
+	<dl id="keys"><dt>M1 drag</dt><dd>Turn around</dd><dt>M2 drag</dt><dd>Move (or Shift + M1)</dd><dt>Wheel</dt><dd>Zoom</dd><dt>Space</dt><dd>Play or pause</dd><dt>← →</dt><dd>One frame</dd><dt>Home</dt><dd>Back to the start</dd><dt>1 2 3 4</dt><dd>Change background</dd><dt>R</dt><dd>Reset view</dd><dt>U</dt><dd>Hide the units</dd><dt>M</dt><dd>Sound on or off</dd><dt>K</dt><dd>Hide this list</dd></dl>
+	<div class="over" id="over"><b>Open an effect</b>Pick one on the left, or drop a .rbxm, .rbxl or .fx.json here.</div>
+	<div id="toast" role="status" hidden><span></span><button hidden>Show in folder</button></div>
+</main>
+<footer>
+	<button id="play" class="main" aria-label="Play or pause"></button><div id="track" role="slider" aria-label="Time" tabindex="0"><canvas></canvas><div id="head"></div></div><span id="time">0.00 / 0.00 s</span>
+	<select id="speed" aria-label="Speed"><option value="1">1×</option><option value="0.5">½×</option><option value="0.25">¼×</option><option value="0.1">⅒×</option></select><button id="sound" class="on" aria-pressed="true" title="M. The sound of this effect">Sound</button><button id="loop" class="on" aria-pressed="true">Loop</button><button id="people" class="on" aria-pressed="true" title="U. The unit that casts it and the zombies it hits">Units</button><button id="help" class="on" aria-pressed="true" title="K">Keybinds</button><button id="blender" aria-pressed="false" title="Follow Blender: press Start in Live Link there. Your animation shows here, and its frame moves the effect.">Blender</button><button id="live" class="on" aria-pressed="true" title="Jumps to the effect Claude or Codex just saved. The open effect always updates.">Live</button>
+</footer>
+<aside class="right"><div id="rate" hidden><h2>Your rating <small id="changed" hidden>Changed since</small></h2><div id="stars" role="group" aria-label="Stars"></div><div id="tags"></div><textarea id="note" rows="2" maxlength="2000" placeholder="Anything to change?" aria-label="Note"></textarea></div><h2>Layers <span><button class="bare" id="all">Show all</button></span></h2><input id="sift" placeholder="Find a layer" aria-label="Find a layer"><ul id="layers"></ul><div id="notes"></div><small id="version" style="color:var(--quiet)"></small></aside>
+<script type="module">
+import { addTexture, camera, keepTextures, openGpu, openStage, openTarget, render, stageTextures } from "./gpu.js"
+import { unpack } from "./pack.js"
+import { playShow } from "./play.js"
+const $ = (id) => document.getElementById(id), view = $("view"), paper = view.getContext("webgpu")
+const Icons = { play: '<svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg>', pause: '<svg viewBox="0 0 16 16"><path d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg>' }
+let entry = null, info = null, playing = false, time = 0, speed = 1, looping = true, people = true, off = new Set(), solo = null, dirty = true, held = null, home = null, busy = false
+let cam = { yaw: 0, pitch: 10, distance: 40, target: [0, 0, 0], own: false, stage: "obsidian" }
+const make = (tag, text, act, name) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (act) e.onclick = act; if (name) e.className = name; return e }
+async function call(what, body = {}) { const r = await fetch(what, { method: "POST", body: JSON.stringify(body) }), data = await r.json(); if (!r.ok) throw new Error(data.error); return data }
+let hide; function toast(text, file) { const box = $("toast"), [words, button] = box.children; words.textContent = text; button.hidden = !file; button.onclick = () => call("reveal", { file }).catch((e) => toast(e.message)); box.hidden = false; clearTimeout(hide); hide = setTimeout(() => (box.hidden = true), file ? 12000 : 7000) }
+const cover = (title, more = "") => { const o = $("over"); o.hidden = !title; o.className = "over busy"; o.replaceChildren(make("b", title), document.createTextNode(more)) }
+
+// ---- drawing: here, straight on the graphics card, at the screen's own pixels
+let gpu, show = null, target = null
+const stages = {}
+async function fetchTexture(url) {
+	const r = await fetch("texture", { method: "POST", body: JSON.stringify({ url }) }), [width, height] = r.headers.get("x-size")?.split(" ").map(Number) ?? []
+	if (!r.ok) throw new Error((await r.json()).error)
+	addTexture(gpu, url, { width, height, data: new Uint8Array(await r.arrayBuffer()) })
+}
+async function start() {
+	try { gpu = await openGpu() } catch { return cover("This window cannot reach your graphics card", "Update Microsoft Edge, or turn on \"Use graphics acceleration\" in its settings.") }
+	gpu.device.lost.then(({ reason }) => reason !== "destroyed" && location.reload()) // the driver restarted
+	paper.configure({ device: gpu.device, format: "rgba8unorm", alphaMode: "opaque" })
+	for (const [id] of Stages) { await Promise.all(stageTextures(id).map(fetchTexture)); stages[id] = openStage(gpu, id) }
+	gpu.own = new Set(gpu.textures.keys())
+	connect(); shelf(); requestAnimationFrame(tick)
+	const last = JSON.parse(decodeURIComponent(location.hash.slice(1)) || "null"); if (last) open(last)
+}
+let live = true, later = null, moved = false, wire = null
+// ---- Blender: its frame is the time here, its body stands where the unit stands
+let blender = null // null: button off. bodies is null until Blender answers
+const followed = () => blender?.bodies && info
+function follow(news) {
+	if (!blender) return
+	if (news === "off") { blender.bodies = null; $("blender").textContent = "Blender: waiting"; dirty = true; return }
+	Object.assign(blender, news); $("blender").textContent = "Blender: on"; setPlaying(false); followTime()
+}
+function followTime() { if (followed()) time = Math.min((blender.frame - (Number($("from").value) || 0)) / blender.fps, info.length + 0.15); dirty = true }
+$("blender").onclick = () => {
+	blender = blender ? null : {}; wire.send(blender ? "blender on" : "blender off")
+	$("blender").textContent = blender ? "Blender: waiting" : "Blender"; $("blender").classList.toggle("on", !!blender); $("blender").setAttribute("aria-pressed", !!blender); $("starts").hidden = !blender
+	time = Math.max(time, 0); dirty = true
+}
+$("from").oninput = followTime
+$("here").onclick = () => { if (blender?.bodies) { $("from").value = blender.frame; followTime() } }
+function hear(news) {
+	if (news.startsWith("blender ")) return follow(JSON.parse(news.slice(8)))
+	if (news === "shelf") return shelf()
+	if (news.startsWith("move ")) { moved = true; return void location.replace(`${news.slice(5)}#${encodeURIComponent(JSON.stringify(entry))}`) } // a newer viewer is ready: go there with the same effect
+	if (busy) return void (later = news)
+	if (news === "changed") open(entry, true); else if (live) open(JSON.parse(news))
+}
+function connect() {
+	const socket = wire = new WebSocket(new URL("watch", location.href).href.replace("http", "ws"))
+	socket.onmessage = ({ data }) => hear(data)
+	socket.onclose = () => moved || cover("The viewer stopped", "Open it again from your desktop.")
+}
+function draw() {
+	const k = Math.min(devicePixelRatio, 3840 / view.clientWidth), w = Math.round(view.clientWidth * k), h = Math.round(view.clientHeight * k)
+	if (w < 64 || h < 64) return
+	if (target?.width !== w || target.height !== h || target.look.name !== cam.stage) { target?.close(); view.width = w; view.height = h; target = openTarget(gpu, w, h, stages[cam.stage], paper) }
+	const gone = new Set(hidden()), eye = (cam.own && show.scriptCamera(time)) || camera({ target: cam.target, distance: cam.distance, yaw: cam.yaw, pitch: cam.pitch, fov: 40 })
+	const { draws, grade } = show.shot(time, eye, gone.size ? show.effect.layers.filter((_, id) => !gone.has(id)) : undefined, people, blender?.bodies)
+	render(gpu, target, draws, eye, show.floor, grade); frames++
+}
+const version = "2.9" // raise it with every change to the viewer
+$("version").textContent = `VFX Viewer v${version}`
+let frames = 0, updates = 0
+const ago = (s) => s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m` : s < 86400 ? `${Math.floor(s / 3600)}h` : `${Math.floor(s / 86400)}d`
+setInterval(() => {
+	$("info").hidden = !info
+	if (info) { const s = Math.max(0, Math.round((Date.now() - info.saved) / 1000)), [last, more] = $("info").children; last.textContent = `Last update ${ago(s)} ago${updates ? `, update ${updates}` : ""}`; last.className = s < 5 ? "new" : ""; more.textContent = `${playing ? `${frames} FPS, ` : ""}${info.layers.length} layers` }
+	frames = 0
+}, 1000)
+let before = performance.now()
+function tick(at) {
+	requestAnimationFrame(tick)
+	const step = Math.min((at - before) / 1000, 0.1); before = at
+	listen()
+	if (!info || busy) return
+	if (playing) { if (voice) time = voice.time = soundTime(); else time += step * speed; // the picture follows the sound, so a slow computer drops frames but never stutters
+		 const end = info.length + 0.15; if (time > end) { if (looping) time %= end; else { time = end; setPlaying(false) } } dirty = true }
+	if (!dirty) return
+	dirty = false
+	$("head").style.left = `${Math.max(time, 0) / info.length * 100}%`; $("time").textContent = followed() ? `Frame ${+blender.frame.toFixed(1)}, ${time.toFixed(2)} s` : `${Math.min(time, info.length).toFixed(2)} / ${info.length.toFixed(2)} s`
+	draw()
+}
+const hidden = () => (solo !== null ? info.layers.filter((l) => l.id !== solo).map((l) => l.id) : [...off])
+new ResizeObserver(() => { dirty = true; drawTrack() }).observe(view.parentElement)
+
+// ---- opening
+async function open(want, again) {
+	if (busy) return
+	if (waits) saveRating()
+	busy = true; cover(again ? "Updating…" : "Opening…", again ? "" : "The first time takes longer: it downloads the textures.")
+	try {
+		const got = await call("open", { entry: want })
+		if (got.choose) { cover("Pick an effect inside this file", "Or choose a script on the left and press Play with these."); entry = want; info = null; $("rate").hidden = true; setup(got.scripts); await browse(want.file); return }
+		const next = playShow(unpack(got.show))
+		await Promise.all(got.textures.filter((url) => !(gpu.textures.get(url)?.texture.width > 1) || !/^(rbx|http)/.test(url)).map(fetchTexture)) // again: what was missing (1 pixel), and your own pictures, which may have changed
+		if (!again) keepTextures(gpu, new Set([...gpu.own, ...got.textures]))
+		show = next; got.length = show.length; got.ownCamera = !!show.scriptCamera(0) || !!show.scriptCamera(show.length / 2)
+		got.layers = show.effect.layers.map((l, id) => ({ id, name: l.node.name, kind: l.kind, path: l.path, from: l.delay + show.lead, to: Math.min(l.end + show.lead, show.length) }))
+		const keep = again && info?.layers.length === got.layers.length
+		entry = want; info = got; updates = again ? updates + 1 : 0; if (!keep) { off.clear(); solo = null }
+		if (!again) { home = { yaw: 0, pitch: 10, distance: show.distance(16 / 9, 40), target: show.middle, own: got.ownCamera }; cam = { ...cam, ...home, target: [...home.target] }; time = 0 }
+		await fetchSound(got.sound); time = Math.min(time, info.length); cover(""); setup(got.scripts); showLayers(); drawTrack(); if (!again) setPlaying(!followed()); followTime()
+		$("notes").replaceChildren(...[...got.notes, ...Object.entries(show.effect.notShown).map(([what, n]) => `Not shown here: ${n} × ${what}`)].map((n) => make("p", n))); $("own").hidden = !got.ownCamera; marks(); await shelf(); showRating()
+		document.title = `${entry.name} - VFX Viewer`
+	} catch (e) { if (again) { cover(""); toast(`Not updated: ${e.message}`) } else { info ? cover("") : cover("That did not open", e.message); toast(e.message) } }
+	finally { busy = false; dirty = true; if (later) { const news = later; later = null; hear(news) } }
+}
+const nameOf = (file) => file.replace(/^.*[/\\]/, "").replace(/(\.fx)?\.\w+$/, "")
+// ---- the list: groups you can fold, sorted inside each group
+const Sorts = { added: (a, b) => b.added - a.added, updated: (a, b) => b.updated - a.updated, az: (a, b) => a.name.localeCompare(b.name, "en", { numeric: true }), za: (a, b) => Sorts.az(b, a) }
+const folded = new Set(["Weapon models (style to follow)"]) // 68 of them: starts folded
+const groupOf = (x) => x.group ? `New: ${x.group}` : /[/\\]examples[/\\]/.test(x.file) ? "Examples" : "My effects"
+async function shelf() {
+	const [list, { all, tags, sort }] = await Promise.all([call("shelf"), call("ratings")]); given = all; Tags = tags; $("sort").value = sort
+	const Groups = new Map(); for (const x of list.sort((a, b) => Sorts[sort](a, b) || Sorts.az(a, b))) { const g = groupOf(x); Groups.set(g, [...(Groups.get(g) ?? []), x]) }
+	const place = (g) => (g.startsWith("New: ") ? 0 : g.startsWith("Weapon") ? (g.startsWith("Weapons") ? 0.5 : 0.6) : g.startsWith("Heavens") ? 1 : g.endsWith("skills") ? 2 : g.endsWith("boss") ? 3 : 4), shown = [...Groups].sort((a, b) => place(a[0]) - place(b[0]))
+	listed = shown.flatMap(([, rows]) => rows)
+	const group = ([title, rows]) => { const li = make("li", undefined, null, "group"), open = !folded.has(title), b = make("button", `${open ? "▾" : "▸"} ${title} (${rows.length})`, () => { open ? folded.add(title) : folded.delete(title); shelf() }); b.setAttribute("aria-expanded", open); b.title = open ? "Fold this group" : "Open this group"; li.append(b); return [li, ...(open ? rows.map(row) : [])] }
+	const row = (x) => { const li = make("li"), b = make("button", x.name, () => open(x)); b.title = x.path ?? x.file; if (entry && x.file === entry.file && (x.path ?? "") === (entry.path ?? "")) b.className = "on"; const r = given[keyOf(x)], mark = r && make("small", r.stars ? `${r.stars}★` : "✎", null, `given${r.changed ? " old" : ""}`); const away = make("button", "×", async () => { await call("forget", { entry: x }); shelf() }, "bare"); away.title = "Take off this list (the file stays)"; away.setAttribute("aria-label", `Take ${x.name} off the list`); li.append(b, ...(mark ? [mark] : []), away); return li }
+	$("list").replaceChildren(...shown.flatMap(group)); countRated()
+}
+// ---- the owner's rating: every click and every word is saved by itself
+let given = {}, Tags = [], listed = [], mine = null, waits = null, line = Promise.resolve()
+const keyOf = (x) => `${x.file}|${x.path ?? ""}`, needs = (x) => (!given[keyOf(x)] || given[keyOf(x)].changed)
+function showRating() {
+	const old = given[keyOf(entry)]; if (waits && mine.key === keyOf(entry)) return // still typing
+	mine = { key: keyOf(entry), entry, stars: old?.stars ?? 0, tags: old?.tags ?? [], note: old?.note ?? "" }
+	$("rate").hidden = false; $("note").value = mine.note; $("changed").hidden = !old?.changed; drawRating()
+}
+function drawRating() {
+	$("stars").replaceChildren(...[1, 2, 3, 4, 5].map((n) => { const b = make("button", "★", () => { mine.stars = mine.stars === n ? 0 : n; drawRating(); saveRating() }, n <= mine.stars ? "lit" : ""); b.setAttribute("aria-label", `${n} star${n > 1 ? "s" : ""}`); b.setAttribute("aria-pressed", n === mine.stars); return b }))
+	$("tags").replaceChildren(...Tags.map((t) => { const has = mine.tags.includes(t), b = make("button", t, () => { mine.tags = has ? mine.tags.filter((x) => x !== t) : [...mine.tags, t]; drawRating(); saveRating() }, has ? "on" : ""); b.setAttribute("aria-pressed", has); return b }))
+	countRated()
+}
+function countRated() { const todo = listed.filter(needs).length; $("rated").textContent = `${todo} to rate`; $("next").disabled = !todo }
+function saveRating() {
+	clearTimeout(waits); waits = null; $("changed").hidden = true
+	const { entry: { name, file, path }, stars, tags, note } = mine // one after another, so the last one wins
+	line = line.then(() => call("rate", { entry: { name, file, path }, rating: { stars, tags, note } })).then(shelf).catch((e) => toast(`Rating not saved: ${e.message}`))
+}
+$("note").oninput = () => { mine.note = $("note").value; clearTimeout(waits); waits = setTimeout(saveRating, 400) }
+$("sort").onchange = () => call("sort", { by: $("sort").value }).then(shelf).then(() => { $("list").scrollTop = 0 }).catch((e) => toast(e.message))
+$("next").onclick = () => { const at = entry ? listed.findIndex((x) => keyOf(x) === keyOf(entry)) : -1, next = [...listed.slice(at + 1), ...listed.slice(0, at + 1)].find(needs); if (next) open(next) }
+function setup(scripts) {
+	const s = $("script"), own = entry.script && !scripts.includes(entry.script) ? [entry.script] : []
+	s.replaceChildren(new Option("None", ""), ...[...own, ...scripts].map((n) => new Option(nameOf("/" + n + ".x"), n))); s.value = entry.script || ""
+	$("press").value = entry.press ?? ""; $("length").value = entry.length ?? ""; $("length").placeholder = info ? info.length.toFixed(1) : ""; $("setup").hidden = false
+}
+$("again").onclick = () => { const next = { ...entry, script: $("script").value || undefined, press: $("press").value.trim() || undefined, length: Number($("length").value) || undefined }; for (const k in next) if (next[k] === undefined) delete next[k]; open(next) }
+$("pick").onclick = () => $("file").click()
+$("file").onchange = () => { const f = $("file").files[0]; if (f) dropped(f); $("file").value = "" }
+async function dropped(f) {
+	if (!/\.(rbxl|rbxm|json)$/i.test(f.name)) return toast("Use a .rbxm, .rbxl or .fx.json file. In Studio: right-click the effect, Save to File.")
+	try { const r = await fetch("drop", { method: "POST", headers: { "x-name": encodeURIComponent(f.name) }, body: f }), { file, error } = await r.json(); if (error) throw new Error(error); open({ name: nameOf(file), file }) } catch (e) { toast(e.message) }
+}
+let depth = 0; addEventListener("dragenter", (e) => { e.preventDefault(); depth++; document.body.classList.add("dropping") }); addEventListener("dragleave", () => { if (!--depth) document.body.classList.remove("dropping") }); addEventListener("dragover", (e) => e.preventDefault())
+addEventListener("drop", (e) => { e.preventDefault(); depth = 0; document.body.classList.remove("dropping"); if (e.dataTransfer.files[0]) dropped(e.dataTransfer.files[0]) })
+
+// ---- looking inside a file
+let level = [], browsing = null
+async function browse(file, path, back) {
+	browsing = file; $("inside").hidden = false; $("shelf").hidden = true; if (!back) level.push(path)
+	const word = $("word").value.trim(), list = await call("inside", { file, path: level.at(-1), word }).catch((e) => (toast(e.message), []))
+	$("where").textContent = level.at(-1)?.split(".").pop() ?? nameOf(file)
+	$("tree").replaceChildren(...(level.length > 1 ? [(() => { const li = make("li"); li.append(make("button", "‹ Back", () => { level.pop(); $("word").value = ""; browse(file, null, true) })); return li })()] : []), ...list.map((x) => {
+		const inner = () => { $("word").value = ""; browse(file, x.path) }, whole = x.more && x.count > 800 // a whole folder of effects, not one
+		const li = make("li"), b = make("button", "", whole ? inner : () => open({ name: x.name, file, path: x.path })); b.append(x.name + " ", make("small", word ? `${x.count} in ${x.path.split(".").at(-2) ?? "file"}` : String(x.count))); b.title = whole ? `Look inside ${x.path}` : `Play ${x.path}`; li.append(b)
+		if (x.more) { const m = make("button", "›", inner, "bare"); m.style.visibility = "visible"; m.title = "Look inside"; m.setAttribute("aria-label", `Look inside ${x.name}`); li.append(m) }
+		return li }))
+	if (!list.length) $("tree").append(make("li", "No effects here."))
+}
+let typing; $("word").oninput = () => { clearTimeout(typing); typing = setTimeout(() => browse(browsing, null, true), 250) }
+$("done").onclick = () => { level = []; $("word").value = ""; $("inside").hidden = true; $("shelf").hidden = false }
+
+// ---- layers
+function showLayers() {
+	const word = $("sift").value.toLowerCase()
+	$("layers").replaceChildren(...info.layers.filter((l) => l.path.toLowerCase().includes(word)).map((l) => {
+		const li = make("li", undefined, undefined, (solo !== null ? solo !== l.id : off.has(l.id)) ? "off" : solo === l.id ? "solo" : ""), b = make("button", "", () => { solo = null; off.has(l.id) ? off.delete(l.id) : off.add(l.id); showLayers() })
+		b.append(l.name + " ", make("small", l.kind === "particle" ? "" : l.kind)); b.title = `${l.path}\nClick to hide or show`; const only = make("button", solo === l.id ? "All" : "Solo", () => { solo = solo === l.id ? null : l.id; showLayers() }, "bare"); li.append(b, only); return li }))
+	dirty = true; drawTrack()
+}
+$("sift").oninput = () => info && showLayers()
+$("all").onclick = () => { off.clear(); solo = null; if (info) showLayers() }
+
+// ---- time
+const setPlaying = (on) => { playing = on; $("play").innerHTML = on ? Icons.pause : Icons.play }
+$("play").onclick = () => { if (!info) return; if (!playing && time >= info.length) time = 0; setPlaying(!playing) }
+$("speed").onchange = () => (speed = Number($("speed").value))
+$("people").onclick = () => { people = !people; dirty = true; $("people").classList.toggle("on", people); $("people").setAttribute("aria-pressed", people) }
+$("loop").onclick = () => { looping = !looping; $("loop").classList.toggle("on", looping); $("loop").setAttribute("aria-pressed", looping) }
+$("live").onclick = () => { live = !live; $("live").classList.toggle("on", live); $("live").setAttribute("aria-pressed", live) }
+$("help").onclick = () => { const on = $("keys").hidden; $("keys").hidden = !on; $("help").classList.toggle("on", on); $("help").setAttribute("aria-pressed", on) }
+// ---- sound: starts with the show, follows pause, speed, jumps and the loop
+let hearing = null, clip = null, voice = null, quiet = false
+async function fetchSound(there) {
+	hush(); clip = null; $("sound").disabled = !there; $("sound").title = there ? "M. The sound of this effect" : "No sound for this effect yet"; if (!there) return
+	hearing ??= new AudioContext()
+	try { const got = await fetch("sound", { method: "POST" }); if (got.ok) clip = await hearing.decodeAudioData(await got.arrayBuffer()) } catch (e) { toast(`No sound: ${e.message}`) }
+}
+function hush() { try { voice?.node.stop() } catch { /* it was over */ } voice = null }
+const soundTime = () => voice.from + (hearing.currentTime - voice.at) * voice.speed
+function listen() {
+	const wanted = clip && playing && !busy && !quiet && !followed() && time < clip.duration
+	if (!wanted) return void (voice && hush())
+	if (hearing.state !== "running") { hush(); return void hearing.resume() } // the window lets us after the first click
+	if (voice && voice.speed === speed && voice.time === time) return // anything else moved the time: jump along
+	hush(); const node = hearing.createBufferSource(); node.buffer = clip; node.playbackRate.value = speed; node.connect(hearing.destination); node.start(0, time); voice = { node, from: time, at: hearing.currentTime, speed, time }
+}
+$("sound").onclick = () => { quiet = !quiet; $("sound").classList.toggle("on", !quiet); $("sound").setAttribute("aria-pressed", !quiet) }
+// how many layers are playing at each moment
+function drawTrack() {
+	const c = $("track").firstElementChild, w = c.width = $("track").clientWidth, h = c.height = $("track").clientHeight, g = c.getContext("2d"); if (!info || !w) return
+	const busyAt = new Float32Array(w), gone = new Set(hidden()); for (const l of info.layers) if (!gone.has(l.id)) for (let x = Math.max(0, Math.floor(l.from / info.length * w)); x < Math.min(w, l.to / info.length * w); x++) busyAt[x]++
+	const top = Math.max(...busyAt, 1); g.fillStyle = "#6b5230"; busyAt.forEach((n, x) => { const tall = Math.sqrt(n / top) * (h - 6); g.fillRect(x, h - tall, 1, tall) })
+}
+const seek = (e) => { if (!info) return; const r = $("track").getBoundingClientRect(); time = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) * info.length; dirty = true }
+$("track").onpointerdown = (e) => { $("track").setPointerCapture(e.pointerId); held = playing; setPlaying(false); seek(e) }
+$("track").onpointermove = (e) => held !== null && seek(e)
+$("track").onpointerup = $("track").onpointercancel = () => { if (held) setPlaying(true); held = null }
+const nudge = (by) => { if (info) { setPlaying(false); time = Math.min(Math.max(time + by, 0), info.length); dirty = true } }
+addEventListener("keydown", (e) => {
+	if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return
+	if (e.code === "Space") { e.preventDefault(); $("play").click() } else if (e.code === "ArrowRight") nudge(1 / 60); else if (e.code === "ArrowLeft") nudge(-1 / 60); else if (e.key === "u") $("people").click(); else if (e.key === "m") $("sound").click(); else if (e.key === "Home") { time = 0; dirty = true } else if (e.key === "r" || e.key === "R") $("reset").click(); else if (e.key === "k" || e.key === "K") $("help").click(); else if (!e.ctrlKey && stageButtons[e.key - 1]) stageButtons[e.key - 1].click()
+})
+addEventListener("keyup", (e) => { if (e.code === "Space" && e.target.tagName === "BUTTON") e.preventDefault() })
+
+// ---- camera: left drag turns, right drag moves, wheel zooms
+let drag = null
+view.oncontextmenu = (e) => e.preventDefault()
+view.onpointerdown = (e) => { if (!info) return; view.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, move: e.button !== 0 || e.shiftKey } }
+view.onpointerup = view.onpointercancel = () => (drag = null)
+view.onpointermove = (e) => {
+	if (!drag) return
+	const x = e.clientX - drag.x, y = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; cam.own = false; marks(); dirty = true
+	if (!drag.move) { cam.yaw -= x * 0.35; cam.pitch = Math.min(Math.max(cam.pitch + y * 0.3, -85), 85); return }
+	const a = cam.yaw * Math.PI / 180, p = cam.pitch * Math.PI / 180, k = 2 * cam.distance * Math.tan(20 * Math.PI / 180) / view.clientHeight, right = [Math.cos(a), 0, -Math.sin(a)], up = [-Math.sin(a) * Math.sin(p), Math.cos(p), -Math.cos(a) * Math.sin(p)]
+	cam.target = cam.target.map((v, i) => v - right[i] * x * k + up[i] * y * k)
+}
+view.addEventListener("wheel", (e) => { e.preventDefault(); if (!info) return; cam.own = false; marks(); cam.distance = Math.min(Math.max(cam.distance * 1.0012 ** e.deltaY, 1), 3000); dirty = true }, { passive: false })
+$("reset").onclick = () => { if (home) { cam = { ...cam, ...home, target: [...home.target] }; marks(); dirty = true } }
+$("own").onclick = () => { cam.own = !cam.own; marks(); dirty = true }
+const Stages = [["obsidian", "Obsidian"], ["baseplate", "Baseplate"], ["black", "Black"], ["tan", "Tan"]], stageButtons = Stages.map(([id, name]) => { const b = make("button", name, () => { cam.stage = id; marks(); dirty = true }); b.dataset.id = id; return b }); $("stages").append(...stageButtons)
+function marks() { for (const b of stageButtons) b.classList.toggle("on", b.dataset.id === cam.stage); $("own").classList.toggle("on", cam.own) }
+for (const what of ["picture", "video"]) $(what).onclick = async () => {
+	if (!info) return
+	const b = $(what), name = b.textContent; b.disabled = true; b.textContent = "Saving…"
+	try { const { file } = await call("save", { what, view: { ...cam, t: time, slow: speed < 1, people, quiet }, off: hidden() }); toast(`Saved ${file.split("/").pop()}`, file) } catch (e) { toast(e.message) }
+	b.disabled = false; b.textContent = name
+}
+setPlaying(false); marks(); start()
+</script>
+</body>
+</html>
