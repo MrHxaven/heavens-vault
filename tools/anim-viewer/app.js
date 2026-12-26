@@ -26,7 +26,10 @@ function films() {
 	Folders.forEach((dir) => { try { look(dir) } catch (e) { if (!(e instanceof Deno.errors.NotFound)) throw e } })
 	return out.sort((a, b) => b.time - a.time)
 }
-function mustBeFilm(file) { if (!films().some((x) => x.file === file)) throw new Error("That animation is not there any more."); return file }
+function mustBeFilm(file) { // only a film inside our folders, without walking through all of them
+	let s; try { s = typeof file === "string" && Folders.some((dir) => file.startsWith(`${dir}/`)) && !/(^|[\\/])\.\.?([\\/]|$)/.test(file) && file.endsWith(".json") && Deno.statSync(project + file) } catch { /* gone */ }
+	if (!s || s.size <= 5000 || isFilm(file, s.mtime.getTime()) === false) throw new Error("That animation is not there any more."); return file
+}
 const plain = (file) => file.replace(/\.json$/, "").replace(/[^\w-]+/g, "_"), fixFile = (file) => `${fixDir}${plain(file)}.json`, noteFile = (file) => `${noteDir}${plain(file)}.md`, drawFile = (file) => `${drawDir}${plain(file)}.json`, labelFile = (file) => `${labelDir}${plain(file)}.json`
 const noteOf = (file) => { try { return Deno.readTextFileSync(noteFile(file)) } catch (e) { if (e instanceof Deno.errors.NotFound) return ""; throw e } }
 const fixesOf = (file, what = "frames") => { try { return JSON.parse(Deno.readTextFileSync(fixFile(file)))[what] ?? {} } catch (e) { if (e instanceof Deno.errors.NotFound) return {}; throw e } }
@@ -71,7 +74,7 @@ Deno.mkdirSync(`${here}live`, { recursive: true })
 async function listen() {
 	for await (const { kind, paths } of Deno.watchFs([...Folders.map((dir) => project + dir).filter((dir) => { try { return Deno.statSync(dir).isDirectory } catch { return false } }), `${here}app.html`])) {
 		if (kind === "access") continue
-		for (const path of paths.filter((x) => /\.json$|app\.html$/.test(x))) { clearTimeout(waiting.get(path)); waiting.set(path, setTimeout(() => { waiting.delete(path); tell(path) }, 40)) } // 40 ms after the last piece was written
+		for (const path of paths.filter((x) => /\.json$|app\.html$/.test(x))) { clearTimeout(waiting.get(path)); waiting.set(path, setTimeout(() => { waiting.delete(path); tell(path) }, 10)) } // 10 ms after the last piece was written; half a film is no film yet, its last piece asks again
 	}
 }
 function tell(path) {

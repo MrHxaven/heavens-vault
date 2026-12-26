@@ -3,9 +3,9 @@ python run.py film.json [24,50]   every check on one film. 24,50 = the frames of
 python run.py viewer              fills the Scores and Fighting mode boxes of the Animation Viewer, for every film in it
 python run.py off                 empties them again: the simple viewer is back
 A film is what tools/to_viewer.py writes into tools/anim-viewer/live."""
-import json, os, re, subprocess, sys
-from concurrent.futures import ThreadPoolExecutor
+import json, os, re, sys
 from pathlib import Path
+import helper
 Here = Path(__file__).resolve().parent; Vault = Here.parents[1]; Viewer = Vault / "tools/anim-viewer"; Boxes = Viewer / "scores.json", Viewer / "fight-mode.json"
 # check: what it prints when all is well. Anything else is a finding
 Clean = {
@@ -34,16 +34,15 @@ Clean = {
 	'statue': 'no statue',
 }
 def run(tool, film, hits):
-	r = subprocess.run([sys.executable, f"{tool}.py", str(film), *(["0", ",".join(map(str, hits))] if tool == "invisible_wall" and hits else [])], cwd=Here, capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL, env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONDONTWRITEBYTECODE": "1"}); lines = [x.rstrip() for x in r.stdout.splitlines() if x.strip()]
-	if r.returncode or not lines: return [f"DID NOT RUN: {(r.stderr or 'printed nothing')[-300:].strip()}"]
+	said, wrong, code = helper.run(f"{tool}.py", [film, *(["0", ",".join(map(str, hits))] if tool == "invisible_wall" and hits else [])]); lines = [x.rstrip() for x in said.splitlines() if x.strip()]
+	if code or not lines: return [f"DID NOT RUN: {(wrong or 'printed nothing')[-300:].strip()}"]
 	bad = [x for x in lines if not re.search(Clean[tool], x)]
 	if tool in ("pops", "snaps") and hits:
 		at = lambda x: [int(x.split()[0])] if tool == "pops" else [int(f) for f in re.findall(r"\((\d+),", x)]; meant = [x for x in bad if at(x) and all(any(-7 <= f - h <= 9 for h in hits) for f in at(x))]; bad = [x for x in bad if x not in meant]
 		if meant: print(f"{tool}: {len(meant)} lines belong to a hit, meant to be sudden")
 	return bad
 def check(film, hits=()):
-	film = Path(film).resolve()
-	with ThreadPoolExecutor(4) as ex: jobs = {t: ex.submit(run, t, film, hits) for t in Clean}; found = {t: j.result() for t, j in jobs.items()}
+	film = Path(film).resolve(); found = {t: run(t, film, hits) for t in Clean}
 	for t, lines in found.items():
 		if lines: print(f"## {t}"); [print("  ", x) for x in lines]
 	broken = [t for t, x in found.items() if any("DID NOT RUN" in y for y in x)]; print(f"{len(Clean)} checks, {sum(map(bool, found.values()))} with a finding" + (f", {len(broken)} DID NOT RUN: {', '.join(broken)}" if broken else "") + ". A finding = look there. No finding does not mean it is good."); return found

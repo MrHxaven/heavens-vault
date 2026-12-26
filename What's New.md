@@ -7,6 +7,14 @@ Heaven keeps adding to this vault.
 
 **To update:** open the vault in Obsidian. Is there a new version? Then a window asks "Want to update the vault?". Press **Update**. `My Corrections.md`, `My Work` and your viewer list and ratings are never part of an update, so your own things stay.
 
+## v10 (2026-12-26)
+### Tell the user what's new
+- **The Animation Viewer is faster.** A change shows up about 0.05 seconds after it is saved. Is the viewer open? Close it and open it again.
+- **The animation checks are about 3 times faster and much easier on your PC.** One Python stays on instead of starting 23 times. It starts and stops by itself. `tools/anim-checks/README.md`
+
+### Updates for Claude
+Nothing to do. The checks give the same answers as before.
+
 ## v9 (2026-12-25)
 ### Tell the user what's new
 - **Roblox Studio is measured now too.** The Animation Viewer page said Studio takes longer than Blender to show a change. That was wrong: Studio is quicker than Blender, and the viewer is quicker than both. `tools/anim-viewer/README.md`

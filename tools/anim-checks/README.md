@@ -16,6 +16,9 @@ It needs Python and three packages: `python -m pip install numpy scipy pillow`. 
 
 Close the viewer and open it again after `viewer` or `off`.
 
+## Fast, and easy on your PC
+All 23 checks on the 2 second Snap take about 1.6 seconds (it was 5.4). `helper.py` keeps one Python on, instead of starting 23 of them. It starts by itself with the first check, runs at low priority, uses no CPU while it waits, and turns itself off after 15 minutes. Turn it off right away: `python tools/anim-checks/helper.py stop`.
+
 ## Good to know
 - **A finding means: look there.** It is not always wrong. Heaven's own Snap, the example, gets 8 findings.
 - **No finding does not mean it is good.** Watch it yourself.

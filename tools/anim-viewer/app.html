@@ -718,7 +718,11 @@ let live = true, queue = Promise.resolve() // one after the other, so an older a
 const renew = async () => { films = await ask("list"); scores = await ask("scores").catch(() => ({})); fights = await ask("fights").catch(() => ({})); scoreText = ""; fightText = ""; listed() } // an older window does not know the scores yet: it works on without them
 async function gone() { await renew(); if (now && !films.some((x) => x.file === now.file)) { noteFor = null; if (films[0]) await open(newest()) } } // a draft was thrown away
 async function news({ file, time }) { // a film was written just now
-	await renew(); const x = films.find((y) => y.file === file); if (!x || drag || boardDrag) return
+	const known = films.find((y) => y.file === file); if (known) known.time = time; else await renew() // a film we know is shown first, the list and the scores come after it
+	try { await showNews(file, time) } finally { if (known) { await renew(); refresh() } }
+}
+async function showNews(file, time) {
+	const x = films.find((y) => y.file === file); if (!x || drag || boardDrag) return
 	const mine = now?.file === file; if (!mine && isAlbum(x)) return; if (!mine && (!live || editing || drawing)) return tell(`New: ${x.name}`)
 	const going = playing; await open(x); if (going) play(true)
 	$("live").classList.add("new"); setTimeout(() => $("live").classList.remove("new"), 400); tell(`Live, ${Date.now() - time} ms after it was saved`)
