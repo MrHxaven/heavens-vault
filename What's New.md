@@ -7,6 +7,13 @@ Heaven keeps adding to this vault.
 
 **To update:** open the vault in Obsidian. Is there a new version? Then a window asks "Want to update the vault?". Press **Update**. `My Corrections.md`, `My Work` and your viewer list and ratings are never part of an update, so your own things stay.
 
+## v9 (2026-12-25)
+### Tell the user what's new
+- **Roblox Studio is measured now too.** The Animation Viewer page said Studio takes longer than Blender to show a change. That was wrong: Studio is quicker than Blender, and the viewer is quicker than both. `tools/anim-viewer/README.md`
+
+### Updates for Claude
+Nothing to do.
+
 ## v8 (2026-12-25)
 ### Tell the user what's new
 - **Add-on: Heaven's animation checks.** 23 checks that say where an animation looks wrong, plus the scores and the fight guesses for the Animation Viewer. It helps, but it makes the viewer very confusing, so it is off until you ask for it. Steps: `tools/anim-checks/README.md`.

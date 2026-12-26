@@ -1,6 +1,6 @@
 # Heaven's Vault
 
-**How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude, in one folder you can use yourself.** Version v8. Not finished: it grows as we learn.
+**How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude, in one folder you can use yourself.** Version v9. Not finished: it grows as we learn.
 
 It is two things at once:
 - **An Obsidian vault:** 349 linked notes you can read, search and look up while you work.

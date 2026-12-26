@@ -5,15 +5,15 @@ Heaven's own viewer for R6 animations. You watch what Claude is animating **whil
 ## Why use it
 - **Made for R6 animation that goes on to Blender and Roblox Studio.** You look and fix here, and only open the big programs for the parts that need them.
 - **It uses Claude's own R6 rig** (`tools/ClaudeR6.blend`). Heaven is used to that rig, and all of Heaven's notes and numbers in this vault are based on it. On a rig with other sizes the notes still help, but the numbers do not fit exactly.
-- **You wait about 95% less than with Blender** to see a change Claude made:
+- **You wait about 95% less than with Blender, and about 60% less than with Roblox Studio,** to see a change Claude made:
 
 | Where you look | From Claude's new version to seeing it | |
 |---|---|---|
 | **Animation Viewer** | about 0.2 seconds | |
 | **Blender** | about 4.6 seconds, plus finding your place again | 20 times as long |
-| **Roblox Studio** | not measured: it needs the Blender file first, then an import by hand | longer than Blender |
+| **Roblox Studio** | about 0.6 seconds, plus getting the animation into Studio | 2 to 3 times as long |
 
-Measured on Heaven's PC with the 2 second Snap, 2026-12-25. It is only the **waiting**. How fast you pose by hand was not measured.
+Measured on Heaven's PC with the 2 second Snap, 2026-12-25. It is only the **waiting for the computer**. Studio itself is quick: nearly all of its time is turning the animation into Roblox keyframes, with a script of Heaven's that is not in this vault. Importing a file by hand takes longer and was not measured. How fast you pose by hand was not measured either.
 
 ## Set it up once
 Claude: do this with the person, and ask before the install.
