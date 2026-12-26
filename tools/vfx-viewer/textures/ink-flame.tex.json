@@ -1,0 +1,21 @@
+{
+ "size": 1024,
+ "grid": 4,
+ "loop": true,
+ "layers": [
+  {
+   "shape": "smoke",
+   "scale": 2.2,
+   "tear": 0.5,
+   "tone": 0,
+   "squash": 1.1,
+   "size": 0.95
+  },
+  {
+   "shape": "smoke",
+   "scale": 2.2,
+   "tear": 0.75,
+   "size": 0.78
+  }
+ ]
+}

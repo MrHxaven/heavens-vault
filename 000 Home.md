@@ -26,7 +26,7 @@ The Tokens Saved counter shows here when this vault's plugins are on.
 > > [[Steps For Every Job|The steps for every job]] · [[UI Rules]] · [[Scripting Rules]] · [[Maps and Styles Rules]]
 >
 > > [!moon-p3] VFX
-> > **VFX Viewer:** `tools/vfx-viewer` · **Animation Viewer:** `tools/anim-viewer` · [[VFX Rules]] · [[Perfect VFX]] · [[MAKING_MY_OWN|Making your own]] · [[CREATE|Step by step]] · [[Effects by Type|Effects, taken apart]] · [[VFX Preferences Index|Every correction]]
+> > **VFX Viewer:** `tools/vfx-viewer` · **Animation Viewer:** `tools/anim-viewer` · [[Textures]] · [[Forge Emit Module]] · [[VFX Rules]] · [[Perfect VFX]] · [[MAKING_MY_OWN|Making your own]] · [[CREATE|Step by step]] · [[Effects by Type|Effects, taken apart]] · [[VFX Preferences Index|Every correction]]
 >
 > > [!moon-p4] Monsters
 > > [[Making Monsters|Bosses and small enemies]]

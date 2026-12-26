@@ -13,7 +13,8 @@ Heaven keeps adding to this vault.
 - **Tokens Saved counter:** the home page can count about how many tokens the vault saved you. It asks first, and it stays on your computer. Close and open Obsidian once to see it.
 - **Codex can use the vault too.** It was made for Claude, and Codex now has its own start page.
 - **1:1 copies got stricter:** Claude keeps asking what is still missing until you say it is right.
-- **The VFX Viewer can draw more textures by itself:** bursts, strokes, rays, tears and more.
+- **30 textures are in the vault now, free to use in your games.** For particles, beams, trails and meshes. Claude can draw new ones too. [[Textures]]
+- **The emit module of VFX Forge is in the vault,** the one that plays effects in your game. It is made by Viewport SIA and keeps its own license. [[Forge Emit Module]]
 - **There is a license now:** use what you make in your own games and commissions, but don't sell the vault or post it as yours. `LICENSE.md`
 - **Picture sheet:** many frames of an animation in one picture, without Blender. `tools/picture_sheet.py`
 
@@ -22,12 +23,14 @@ Heaven keeps adding to this vault.
 - **WIP: Codex:** it can read and use the vault, but no whole animations were made with it yet.
 - **WIP: Fights with two people:** still the hardest part. Expect to correct a lot.
 - **WIP: Playing Unreal effects in the VFX Viewer:** being made, not in this version.
+- **WIP: Editable Meshes:** there is a first example, not tested yet.
 - **WIP: Unity effects to Roblox:** being tested, not in this version.
 
 ### Updates for Claude
 1. Read `CLAUDE.md` again: it asks once about the Tokens Saved counter.
-2. Check animations with `python tools/picture_sheet.py moves.json sheet.png` first. One sheet instead of many screenshots.
-3. Read `LICENSE.md`. Don't help to sell the vault itself or to post it as someone else's. Parts in someone's own vault or skill pack are fine, with Heaven's Vault named.
+2. Need a texture? Look in `02 VFX/Textures` first, then draw one. `Textures.md`
+3. Check animations with `python tools/picture_sheet.py moves.json sheet.png` first. One sheet instead of many screenshots.
+4. Read `LICENSE.md`. Don't help to sell the vault itself or to post it as someone else's. Parts in someone's own vault or skill pack are fine, with Heaven's Vault named.
 
 ## v10 (2026-12-26)
 ### Tell the user what's new

@@ -3,7 +3,7 @@
 **How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude, in one folder you can use yourself.** Version v11. Not finished: it grows as we learn.
 
 It is two things at once:
-- **An Obsidian vault:** 354 linked notes you can read, search and look up while you work.
+- **An Obsidian vault:** 356 linked notes you can read, search and look up while you work.
 - **A brain for Claude Code:** open this folder in Claude Code and Claude reads the rules by itself, works the way Heaven works with it, and learns **your** taste on top.
 
 It will not make a perfect animation in one try. What it does: Claude starts from hundreds of corrections that Heaven already made, so you don't have to make them again.
@@ -114,7 +114,7 @@ Press **Update** and it gets only the files that changed. Press **Later** and it
 
 ## What is not in it
 - Heaven's game, its story, unreleased characters, and its unit and monster files. Some names are replaced, like `Unit A` or `Boss B`.
-- The effects, textures and sounds themselves. The notes explain them; the files belong to Heaven or to the packs they came from. `Downloads.md` has free sound bundles you may use. An id in a note is not permission to use it.
+- The effects and sounds themselves, and textures from other people's packs. The notes explain them; the files belong to Heaven or to the packs they came from. **30 textures made for this vault are in it:** [[Textures]]. `Downloads.md` has free sound bundles you may use. An id in a note is not permission to use it.
 - The animation files from other people that the notes study. Only what was measured in them. (The pose library is separate: some poses are Heaven's own, some come from free-licence open sources.)
 
 ## License

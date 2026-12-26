@@ -1,0 +1,9 @@
+VFX Forge emit module
+Copyright (c) 2025-2026 Viewport SIA, registration number 40203769599, Latvia.
+
+Licensed under the VFX Forge Developer License 2.0 (LicenseRef-VFX-DL-2.0).
+Full text: https://viewport.lv/licenses/vfx-dl-2.0.txt
+Contact: info@viewport.lv
+
+Use outside the permissions of that License is not allowed.
+This notice must stay in this file, unchanged.

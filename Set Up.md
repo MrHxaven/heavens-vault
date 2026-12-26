@@ -19,6 +19,6 @@ Ask Claude: *"Build the Snap example and show me pictures of every key pose."* I
 ## Nice to have
 - **The Roblox Studio connection for Claude:** lets it work in Studio.
 - **ElevenLabs:** what Heaven uses to make sounds.
-- **Your own effects and textures.** Heaven's come from their own files and paid packs, so they are not in here. The notes tell you how to build effects; the pictures and textures are yours to bring.
+- **More textures.** 30 are in the vault, and Claude can draw new ones: [[Textures]]. Heaven's other textures come from packs of other people, so they are not in here.
 
 New version? See [[What's New]].
