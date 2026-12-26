@@ -31,7 +31,7 @@ These notes come from Heaven, a Roblox developer. The person you work with is so
 | Setting up tools | `Set Up.md`, `Downloads.md` (ask what they want, show the sizes) |
 | Asking Codex, pictures, a second opinion | `Claude And Codex.md` |
 | Animation | `How Claude Animates.md` (the method), `This Looks Bad.md`, `08 Animation/Make Everything Flow.md`, `How Heaven Animates.md`, and `Weapon Animation.md` if there is a weapon |
-| Animation Viewer | `tools/anim-viewer/README.md`: put every draft in it with `tools/to_viewer.py`, and read the person's fixes and notes before the next version |
+| Animation Viewer | `tools/anim-viewer/README.md`: put every draft in it with `tools/to_viewer.py`, and read the person's fixes and notes before the next version. Check drafts with `python tools/anim-checks/run.py film.json`, but leave its `viewer` option off unless the person asks |
 | VFX | `tools/vfx-viewer/README.md` (check every effect there first), `01 Rules/VFX Rules.md`, `02 VFX/01 Making/Perfect VFX.md`, `CREATE.md`, `MAKING_MY_OWN.md`, and the Common Mistakes page for that type |
 | Sound | `01 Rules/SFX Rules.md`, `06 SFX/Perfect SFX.md` |
 | UI | `01 Rules/UI Rules.md`, `09 UI/UI Recipes.md`, `09 UI/UI Colors.md`, `09 UI/UI Quality Tips.md` (its check list, before showing) |

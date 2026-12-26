@@ -15,6 +15,9 @@
 /tools/anim-viewer/fixes/
 /tools/anim-viewer/drawings/
 /tools/anim-viewer/labels/
+/tools/anim-viewer/scores.json
+/tools/anim-viewer/fight-mode.json
+__pycache__/
 !keep.txt
 !/tools/vfx-viewer/cache/*/
 __pycache__/

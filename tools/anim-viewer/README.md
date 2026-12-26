@@ -2,6 +2,19 @@
 
 Heaven's own viewer for R6 animations. You watch what Claude is animating **while Claude makes it**, and fix a pose yourself by dragging it. It runs only on your computer.
 
+## Why use it
+- **Made for R6 animation that goes on to Blender and Roblox Studio.** You look and fix here, and only open the big programs for the parts that need them.
+- **It uses Claude's own R6 rig** (`tools/ClaudeR6.blend`). Heaven is used to that rig, and all of Heaven's notes and numbers in this vault are based on it. On a rig with other sizes the notes still help, but the numbers do not fit exactly.
+- **You wait about 95% less than with Blender** to see a change Claude made:
+
+| Where you look | From Claude's new version to seeing it | |
+|---|---|---|
+| **Animation Viewer** | about 0.2 seconds | |
+| **Blender** | about 4.6 seconds, plus finding your place again | 20 times as long |
+| **Roblox Studio** | not measured: it needs the Blender file first, then an import by hand | longer than Blender |
+
+Measured on Heaven's PC with the 2 second Snap, 2026-12-25. It is only the **waiting**. How fast you pose by hand was not measured.
+
 ## Set it up once
 Claude: do this with the person, and ask before the install.
 1. **Deno:** `winget install DenoLand.Deno`
@@ -30,6 +43,6 @@ Your fixed poses, drawings and notes stay in `fixes/`, `drawings/` and `notes/`.
 4. No alert is not a pass. Look from the side yourself.
 
 ## What it can't do
-- The scores and the guesses in the Fighting mode box stay empty: they come from Heaven's own scripts, which are not in this vault.
+- The Scores and Fighting mode boxes stay empty until you use the add-on in `tools/anim-checks/`. **It helps, but it makes the viewer very confusing**, so start without it.
 - It plays blocks, not clothed Roblox models, and it does not open `.rbxm` or `.blend` files.
 - Windows only. The window needs Microsoft Edge.

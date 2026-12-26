@@ -1,6 +1,6 @@
 # Heaven's Vault
 
-**How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude, in one folder you can use yourself.** Version v7. Not finished: it grows as we learn.
+**How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude, in one folder you can use yourself.** Version v8. Not finished: it grows as we learn.
 
 It is two things at once:
 - **An Obsidian vault:** 349 linked notes you can read, search and look up while you work.
@@ -32,6 +32,7 @@ It will not make a perfect animation in one try. What it does: Claude starts fro
 | **4 skills for Claude** (`skills/`) | Animation, VFX, monsters and SFX, so Claude works this way in your own game folder too |
 | **"Snap"** (`examples/`) | A full example skill: rough poses, three versions as video, and the script that makes it |
 | **Animation Viewer** (`tools/anim-viewer/`) | Shows an R6 animation in a window **while Claude makes it**. Alerts say what is wrong, and you fix a pose by dragging it |
+| **Animation Checks** (`tools/anim-checks/`), an add-on | Says where an animation looks wrong. It helps, but it makes the Animation Viewer very confusing, so it is off until you want it |
 | **VFX Viewer** (`tools/vfx-viewer/`) | Plays Roblox effects in a window **outside Studio**, in seconds, with ratings, slow motion and video |
 | **This Looks Bad** | Say "this looks bad", tick what is wrong, fix the key poses in Blender if you like, and Claude learns from exactly what you moved |
 | **Update window** | Open the vault and it says so when there is a new version. One click gets it, and your own notes stay |

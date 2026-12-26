@@ -5,7 +5,7 @@ tags: [skill, rules]
 
 The vault holds the rules, this skill says **which one counts now and in what order**. Always read the live pages, never answer from memory. Heaven's newest words beat every page, and beat this file.
 
-The rules are in `01 Rules/`. Some scripts named here only exist on Heaven's computer.
+The rules are in `01 Rules/`. Many of the checks named here are in `tools/anim-checks/`. The others only exist on Heaven's computer.
 
 ## 1. Open these first, and say which ones you opened
 | Always | Open when |

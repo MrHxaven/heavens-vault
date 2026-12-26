@@ -4,7 +4,7 @@ tags: [hub, type/hub]
 ---
 
 > [!moon-hero] Heaven's Vault
-> How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude. It grows as we learn. v7 · [[What's New]]
+> How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude. It grows as we learn. v8 · [[What's New]]
 
 > [!moon-strip] Start here
 > **What is all this?** → [[README|Everything inside]]

@@ -7,6 +7,15 @@ Heaven keeps adding to this vault.
 
 **To update:** open the vault in Obsidian. Is there a new version? Then a window asks "Want to update the vault?". Press **Update**. `My Corrections.md`, `My Work` and your viewer list and ratings are never part of an update, so your own things stay.
 
+## v8 (2026-12-25)
+### Tell the user what's new
+- **Add-on: Heaven's animation checks.** 23 checks that say where an animation looks wrong, plus the scores and the fight guesses for the Animation Viewer. It helps, but it makes the viewer very confusing, so it is off until you ask for it. Steps: `tools/anim-checks/README.md`.
+- **Why the Animation Viewer:** what it is made for, which rig it uses, and how much faster it shows a change than Blender. `tools/anim-viewer/README.md`
+
+### Updates for Claude
+1. Read `tools/anim-checks/README.md`. Check your own drafts with `python tools/anim-checks/run.py film.json`.
+2. Do not run `run.py viewer` unless the person asks for the scores in the viewer.
+
 ## v7 (2026-12-25)
 ### Tell the user what's new
 - **Heaven's Animation Viewer is in the vault.** Watch an animation while Claude makes it, see alerts when a leg or arm is wrong, and fix a pose yourself by dragging it. Windows only, needs Deno. Steps: `tools/anim-viewer/README.md`.
