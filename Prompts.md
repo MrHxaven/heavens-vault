@@ -41,5 +41,8 @@ Copy one and change the words in capitals.
 **New effect**
 > Make A KIND OF effect. Read Perfect VFX, CREATE and the mistakes list for that type. Ask me what to base it on first. Use only textures I give you.
 
+**Copy a UI**
+> Copy this UI 1:1: PICTURE. Measure it first, then show me the overlay.
+
 **End of the day**
 > Write everything I corrected today in My Corrections: my words, what was wrong, and what to do next time.

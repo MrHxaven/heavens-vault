@@ -79,3 +79,12 @@ Sources: [80.lv: VFX for games explained](https://80.lv/articles/vfx-for-games-e
 - **Fire Meteor (NEW-020):** "meteor" meant fire, not a better ice version (P-111, N-006).
 - **a unit an ultimate:** when the owner names a reference ("exactly like 3dos"), match its structure, not just its look (P-108).
 - **a unit floor aura:** "comes out too slow" meant it should **burst open**, not fade in sooner (P-115 → P-116).
+
+## Big moves: change, quiet, blast, chunks
+
+Learned from a reference Heaven sent (2026-12-24, a [Roblox effect by Venomec](https://www.youtube.com/watch?v=NjpCQmGyq6s)).
+
+1. **Change before power.** A thin ring draws itself and closes, then the light catches. An orb never just appears.
+2. **Quiet before the blast.** Everything turns to dust and goes darker, with one or two lightning strikes.
+3. **The blast.** Nearly nothing for a tenth of a second, then white.
+4. **Chunks.** The blast breaks into pieces that fly past the camera and shrink.

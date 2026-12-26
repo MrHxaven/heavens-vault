@@ -126,7 +126,7 @@ function draw() {
 	const { draws, grade } = show.shot(time, eye, gone.size ? show.effect.layers.filter((_, id) => !gone.has(id)) : undefined, people, blender?.bodies)
 	render(gpu, target, draws, eye, show.floor, grade); frames++
 }
-const version = "2.9" // raise it with every change to the viewer
+const version = "3.1" // raise it with every change to the viewer
 $("version").textContent = `VFX Viewer v${version}`
 let frames = 0, updates = 0
 const ago = (s) => s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m` : s < 86400 ? `${Math.floor(s / 3600)}h` : `${Math.floor(s / 86400)}d`

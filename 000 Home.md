@@ -4,7 +4,7 @@ tags: [hub, type/hub]
 ---
 
 > [!moon-hero] Heaven's Vault
-> How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude. It grows as we learn. v5 · [[What's New]]
+> How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude. It grows as we learn. v6 · [[What's New]]
 
 > [!moon-strip] Start here
 > **What is all this?** → [[README|Everything inside]]
@@ -32,3 +32,6 @@ tags: [hub, type/hub]
 >
 > > [!moon-p7] Animation
 > > [[How Claude Animates|The method]] · [[Animation Start Here|All pages]] · [[Make Everything Flow|The big rule]] · [[How Heaven Animates]] · [[Weapon Animation]] · [[How To Make A Cutscene|Cutscenes]] · [[Beating Someone Up]] · [[Animation And VFX Together]] · [[Good Animations]] · [[Walk Study]]
+>
+> > [!moon-p8] UI
+> > [[UI Start Here|All pages]] · [[UI 1 to 1 Copier|1:1 copier]] · [[UI Quality Tips|Quality tips]] · [[UI Recipes|Recipes]] · [[UI Colors|Colors]] · [[Free UI Resources|Free resources]]

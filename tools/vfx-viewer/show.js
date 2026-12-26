@@ -12,6 +12,7 @@ export const scriptBeside = (file) => { const p = file.replace(/\.fx\.json$|\.js
 
 // "Hero Skill 4.fx.json" is cast by units/Hero.unit.json beside it at the zombies, if that is there. Stand-ins for this viewer only: never part of the effect.
 // units/stand.json: "Hero Skill 4": [x, z, faceX, faceZ, [[x, z] of every zombie]]. A friend in place of a zombie: [x, z, "Hero"]. A zombie that gets thrown: [x, z, when, landX, landZ, how high, seconds]
+// A whole crowd: {"who": "Hero", "at": [x, y, z], "face": [x, z], "move": "Kneel", "start": seconds} plays units/moves/Kneel.json from that second on
 const cutUnits = new Map()
 function castOf(file) {
 	const [, folder, name = ""] = /^(.*[/\\]|)([^/\\]+)\.fx\.json$/.exec(file) ?? [], place = `${folder}units/`, unit = name.split(/ Skill \d/)[0]
@@ -25,7 +26,8 @@ function castOf(file) {
 	}
 	const move = cast && exists(`${place}moves/${name}.json`) ? { ...JSON.parse(Deno.readTextFileSync(`${place}moves/${name}.json`)), ...JSON.parse(Deno.readTextFileSync(`${place}moves/${unit}.limbs.json`)) } : undefined // Heaven's animation (moves.py)
 	const [x, z, fx, fz, foes = fz === 1 && !x && !z ? [[-6, -4], [5, -6], [1, 5]] : [[0, 0]]] = Stand[name] ?? [0, 0, 0, 1]
-	return [...(cast ? [{ ...read(unit), stand: [x, z, fx, fz], move }] : []), ...foes.map(([a, b, ...thrown]) => typeof thrown[0] === "string" ? { ...read(thrown[0]), stand: [a, b, x - a, z - b], thrown: [] } : { ...read("Zombie"), stand: [a, b, x - a, z - b], thrown })]
+	const json = (p) => JSON.parse(Deno.readTextFileSync(`${place}moves/${p}.json`)), crowd = foes.filter((f) => f.who).map(({ who, at, face, move, start = 0 }) => ({ ...read(who), stand: [at[0], at[2], ...face], thrown: [], start, up: at[1], move: { ...json(move), ...json(`${who}.limbs`) } }))
+	return [...(cast ? [{ ...read(unit), stand: [x, z, fx, fz], move }] : []), ...crowd, ...foes.filter((f) => !f.who).map(([a, b, ...thrown]) => typeof thrown[0] === "string" ? { ...read(thrown[0]), stand: [a, b, x - a, z - b], thrown: [] } : { ...read("Zombie"), stand: [a, b, x - a, z - b], thrown })]
 }
 
 // script: a .luau file, the name of a script inside the effect, null for the .luau beside a .fx.json, false for none

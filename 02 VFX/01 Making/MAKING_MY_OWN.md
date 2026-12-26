@@ -205,3 +205,12 @@ Traps I hit:
 - Keep the glow thin. In the first try the cyan edge trail was as wide as the black one and it read as plain cyan energy, not ink.
 - Big ink needs a crown splash that grows; small ink is spinning drops. Look at a texture's real picture first: two "drip" picks turned out to be fish and a sword.
 - A boss has to stay readable: hits happen beside the body, not on top of it.
+
+## Big moves: change, quiet, blast, chunks (2026-12-24)
+From the owner's reference (Roblox effect by Venomec, https://www.youtube.com/watch?v=NjpCQmGyq6s, watched at 30 a second on 8.3-9.9, 17.9-18.9 and 19.4-21.0 s; the rest at 2 a second):
+- **Change before power.** A thin spinning ring draws itself, shrinks, is gone for a moment, and THEN the light catches. An orb never just appears.
+- **Orbs have a direction:** wisps stream away from them, longer while they are pulled.
+- **Quiet before the blast.** Everything turns to dust, the world goes darker, one or two lightning strikes, then nearly nothing for a tenth of a second, then white.
+- **The blast breaks into chunks** that fly past the camera and shrink, and the thing it made is standing behind them.
+- Lightning is two or three bright frames, then it breaks up into pieces.
+Used in `made/final-call` (v2) and `made/two-halves`. Both wait for the owner's verdict.

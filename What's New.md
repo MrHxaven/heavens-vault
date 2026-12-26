@@ -7,6 +7,21 @@ Heaven keeps adding to this vault.
 
 **To update:** open the vault in Obsidian. Is there a new version? Then a window asks "Want to update the vault?". Press **Update**. `My Corrections.md`, `My Work` and your viewer list and ratings are never part of an update, so your own things stay.
 
+## v6 (2026-12-25)
+### Tell the user what's new
+- **A UI part:** good and bad windows next to each other, ready recipes, and 140 places for free icons, plugins and textures. [[UI Start Here]]
+- **1:1 copier:** give Claude a picture of a window. It measures every piece, builds it, and checks place, size and colour. [[UI 1 to 1 Copier]]
+- **Many new animation rules:** where the legs go, how many frames a punch needs, how a fight stays readable, no arm through the body. [[Everything About Animating]]
+- **The animator skill to read:** which leg rule counts for which moment, and the order to work in. [[Heaven Animator Skill]]
+- **Painting your own textures:** recipes for glows, rings, chains and fire. [[Textures I Did Not Have]]
+
+### Updates for Claude
+1. Read `CLAUDE.md` again: UI has more pages now, and there is a tool in `tools/ui-copier/`.
+2. Before any UI work, set Studio to HD 1080 (1920 x 1080). Always. Check phones after that.
+   Give new pieces AnchorPoint 0.5, 0.5 unless another one fits better, Position and Size in Scale with Offset 0, and every UIStroke on ScaledSize (one stroke = Center, two = Outer + Inner, three = all), glows with UIShadow, out or in, and text always inside a Frame with BackgroundTransparency 1. Windows start with Google black `#121212`. Take the other colors from `09 UI/UI Colors.md`. Recipes: `09 UI/UI Recipes.md`.
+3. Asked to copy a UI? Follow `09 UI/UI 1 to 1 Copier.md` and measure, never guess.
+4. Before any animation, read `01 Rules/Heaven Animator Skill.md` first. Look up the leg table in it for every pose.
+
 ## v5 (2026-12-24)
 ### Tell the user what's new
 - **New name and new look:** Heaven's Vault, dark, with the moon and Heaven's cat.

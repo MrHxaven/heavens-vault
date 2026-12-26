@@ -99,6 +99,15 @@ Studied in 24 punches of the two minute fight, five of them built again:
 - **Where the foot points:** look for the toe cap.
 - Tools: `trace_boxes.py` (corners in, 3D pose out), Heaven's R6 template on all my rigs (T in the viewer).
 
+**Check the pixel colours (Heaven, 2026-12-24: "wrong color in the box", "1:1 tip, pixel color checking").** After drawing the boxes, look at what is INSIDE every side of a box:
+- Background inside a side = that side is not there. The arm points at us and only the hand shows.
+- Cut the fighter out by colour and let the boxes fill that shape, and nothing outside it. Look at the cut-out first: grey jeans on a grey floor get "eaten up".
+- The hand end has its own shade. All four of its corners showing = the hand looks at us.
+- A body at the edge of the picture is seen from the side: 7 studs off the middle is about 20 degrees.
+- A block looks the same after a quarter turn: choose the turn that goes with the chest.
+- **Measure the fps of the motion, not of the file:** count which pictures change. The two minute fight is a 60 fps file that moves at 20.
+- Example: `art/cutscenes/five-seconds-copy/README.md`
+
 **After copying, ask: "does it make sense to stand like this?"** (Heaven: "Probably not then fix it normally". "some smart guessing might be needed. Like for the legs")
 - A picture does not show depth. If the outline fits but the stand is odd, the normal stand wins: legs under the body, both soles flat on the same floor.
 - An arm comes off the shoulder, not out of the chest.
@@ -269,6 +278,9 @@ He never reacts **before** the hit. After it: fast first, then slower and slower
   The tip drags **over** the floor, only the slam bites in. The left hand stays on the handle the whole time.
 - **An idle with a weapon:** set the hold in the **default R6 pose first**, then pose the arm. A sword points straight forward out of the fist, edge up and down (Heaven: "the sword is facing backwards, not fowards"). A sword in its sheath sits at the hip, both hands on one line. A pistol points down along the arm.
 - **Several idles "in a row" / "side by side":** everybody stands next to each other and loops at the same time (Heaven's drawing). Never one after the other.
+- **Somebody who floats, floats all the time** (Heaven, 2026-12-25: "make sure he's always floating like we did with ours"). I had him stand and only float for his moment. He rests in the air too: sits with crossed legs, up and down .3 stud in 2 seconds, and does his moment from that seat.
+- **Cheek on the fist** (Heaven's small fixes, 2026-12-25): that arm stands **beside** the head, its elbow next to the ribs, not in front of the chest. The head leans into the hand. The other arm is tucked in close to him, a bit high. The lower shin swings back a little.
+- **An arm that reaches forward must not look twisted:** roll it round its own length (Heaven rolled mine 30 degrees) until its top face points up and a bit in.
 - **Floating: one leg is ALWAYS up** (Heaven, 2026-12-24, a skill key poses v1: "when animating someone floating, one leg should always be up, like the idle"). In their a unit idle that knee sits .5 to .9 stud in front of the hip and up into the body, its foot up to 1.1 higher; the other leg hangs down and a little back. Leaning forward pushes the raised knee down: pull it in higher and tuck the heel. Check: `one_leg_up.py`.
 - **Floating** (Heaven: "I dont make my floating animations like that"): the legs stay close together and hang **down and a little back**, 8 to 20 degrees. One knee is pulled up into the body, its shin still points down. The feet follow the body a bit later. Never a leg kicked out in front, that is a step in the air. Low over the floor: hips at 2.4 to 2.8. Sitting cross-legged also works.
 - **Nothing may hang in front of the foot.** Throw the other one's near arm up and open before the kick lands.
@@ -519,6 +531,10 @@ One line per moment: **who feels what, does what with which arm or leg, how the 
 - The blade is far on one side before and far on the other side after. The sword stays still in the hand.
 
 ## What to do when he KNEELS or is TIRED
+- **Kneeling for a king: the approved enemy kneel, frames 0 to 35 only** (Heaven, 2026-12-24: "we have made a lot of kneeling animations so do that"). Front shin upright, back leg long, one hand on the floor, the other on the knee, head down, and he **stays** there. Heaven crossed out what comes after it (shoved down on both hands). Slower than under the weight: 54 frames instead of 24. File: `clips/throne_kneel.py`.
+- **Sitting with crossed legs: lay the ankle on the other knee** (Heaven, 2026-12-24: "make him actually crossed"). The block is the shin: flat across, over the upright shin, so it reads from the front. One knee over the other only looks like a leg sticking out. Keep it low enough that the chest shows. A bored king stays bored: only the head comes round. **Approved: "It's good"** (throne hall v2, move `King2`).
+- **People kneel for a king, they do not bow** (same day: "kneeling makes much more sense"). A crowd goes one after another, from the throne to the door, about 10 frames per row.
+- **Kneeling on both knees: he sits ON his shins** (Heaven, 2026-12-24, circled my kneeling legs). The knees are .3 to 1 stud AHEAD of the hips, the shins lie flat on the floor, the hips rest on them. Never shins that start under the hips and trail out behind: that looks like crawling, and the leg cuts up into the body. Measured in Heaven's own kneels.
 - **Front shin upright, foot under the knee, until the very last frame** (Heaven: "bad green leg": mine tipped to 39 degrees because the hips slid back when he came up. Keep the hips over that leg).
 - **Picture the thigh that is not there** (Heaven drew it): hip to knee is **level**, the shin goes straight down from there. Not one long slanted line. So the hips are about as high as the knee.
 - Back leg long behind him. One hand on **top** of the knee, elbow back beside the chest, not through the leg or the head.
@@ -537,6 +553,15 @@ Where it comes from: [[Beating Someone Up]], Movement Cards, Pose Board, [[Arm M
 
 ## Shooting with a big rifle (Heaven, 2026-12-24)
 
-- **Measure how the REAL weapon sits in the hand before posing.** My practice rifle stuck out sideways, so in the game the unit aimed at the sky. The real one runs straight out of the fist, along the forearm: the right arm points where the barrel points, the left fist holds the barrel about 1.5 further on (their own a unit idle). Helper: `gun()` in `clips/skills/_shoot.py`.
-- **The leg on the trigger side goes back when he shoots** (Heaven drew the red line on Skill 2: "move that right leg back"). It braces him against the kick. Out of the shot he pulls it in again.
-- A big weapon that goes a bit into the floor is **fine** (Heaven: "my unit has the weapon go through the ground").
+- **Measure how the REAL weapon sits in the hand before posing.** My practice rifle stuck out sideways, so in the game he aimed at the sky. The real one runs straight out of the fist, along the forearm: the right arm points where the barrel points, the left fist holds the barrel about 1.5 further on (like their own rifle idle). Helper: `gun()` in `clips/skills/_shoot.py`.
+- **The leg on the trigger side goes back when he shoots** (Heaven drew it with a red line: "move that right leg back"). It braces him against the kick. Out of the shot he pulls it in again.
+- A big weapon that goes a bit into the floor is **fine** (Heaven: their own big-weapon idle does it too).
+
+## What to do for a DOMAIN EXPANSION
+- **A domain expansion** (Heaven, 2026-12-24): keep it simple. He says "Domain Expansion" and does ONE pose. Here the pose may freeze, for 7 to 8 seconds. Second 0 to 1: into the pose. Then 5 to 6 seconds: a large neon white sphere builds around him. At about 7 seconds: a flash, and the domain is there. No long story before it.
+
+## What to do when he HANGS FORWARD, worn out (from a drawing)
+- **Turn the chest first, then bend it** (Heaven fixed my pose, 2026-12-25: "alr I fixed it match the refernce a bit more"). I left the chest facing the camera and only bent it. In a drawing from the side-front the chest is turned over the front knee: then one arm hangs **behind** that leg and the other **in front** of it.
+- Folded about 58 degrees (mine was 45), hips 1.86 high, the head hangs almost level with the floor (83 degrees), both arms straight down.
+- Wide legs: one shin slants 18 degrees, the far one 30.
+- His breath: one slow deep breath in, the head comes up last. Then it falls out of him, a bit lower than before, and a short small shiver: shoulders, head, hands.

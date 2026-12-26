@@ -8,6 +8,7 @@ How effects are made.
 
 ## Start here
 - [[Perfect VFX]]: the checklist for every effect (three beats, flipbooks, Forge, quality check)
+- [[Textures I Did Not Have]]: how to paint a texture when the library has none, with recipes
 - [[VFX Rules]]
 - Template: [[VFX Brief]]
 - Explosions: [[Explosion Questions]] (ask these first) · [[Common Explosion Mistakes]]

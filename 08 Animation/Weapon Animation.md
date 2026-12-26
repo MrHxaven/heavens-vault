@@ -24,6 +24,8 @@ I had set the hold while she was posed. In the default R6 pose one blade pointed
 
 **Second time (2026-12-23, cool idles v1):** I placed the sword in the posed arm again; in the default pose it pointed backwards. The holds now live in one place: `Hold` in `clips/cool_idles_2.py`; `clips/side_by_side.py` writes a film with every weapon in the default pose (`weapons-default-hold.json`). Make that film first, for every new weapon.
 
+**Third time (Heaven, 2026-12-25: "check what the weapon is actually at with the roblox default stance", "and then u can figure out where it is without guessing"):** the skill films used made-up boxes. Now `tools/anim/real_hold.py` measures the real model in the default stance (`tools/anim/real_holds.json`) before anything is posed. It found: the unit has no sword, only a shield; the unit's hands are empty; the unit's rod and the unit's gun point forward AND down; the unit holds a huge blade, no spear; the unit's sword reaches 18 studs.
+
 ## What I did wrong
 On Skill A v1 the daggers were stuck to the arms at one angle in every pose. At the hit they lay sideways across the arm and hardly read as blades. Then I overcorrected and bent them at the wrist in every pose; the owner: "I would recoommend not moving the daggers". The answer was better ARM poses.
 

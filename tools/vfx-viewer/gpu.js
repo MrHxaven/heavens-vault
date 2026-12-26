@@ -21,6 +21,7 @@ fn eyeDepth(d: f32) -> f32 { return scene.view.x * scene.view.y / (scene.view.y 
 // ZOffset moves the depth toward the camera, never the size
 fn place(world: vec3f, zoff: f32) -> vec4f {
 	let spot = scene.clip * vec4f(world, 1.);
+	if (spot.w < scene.view.x) { return spot; } // a corner behind the camera: the graphics card cuts the picture there by itself
 	let near = scene.clip * vec4f(world + normalize(scene.eye.xyz - world) * zoff, 1.);
 	return vec4f(spot.xy, max(near.z / max(near.w, 1e-3), 0.) * spot.w, spot.w);
 }
@@ -133,7 +134,7 @@ const postCode = /* wgsl */ `
 @group(0) @binding(0) var a: texture_2d<f32>;
 @group(0) @binding(1) var b: texture_2d<f32>;
 @group(0) @binding(2) var s: sampler;
-struct Knobs { k: vec4f, tint: vec4f }
+struct Knobs { k: vec4f, tint: vec4f, soft: vec4f }
 @group(0) @binding(3) var<uniform> knobs: Knobs;
 @group(0) @binding(4) var far: texture_2d<f32>;
 struct Out { @builtin(position) at: vec4f, @location(0) uv: vec2f }
@@ -154,8 +155,13 @@ struct Out { @builtin(position) at: vec4f, @location(0) uv: vec2f }
 }
 @fragment fn finish(i: Out) -> @location(0) vec4f {
 	let k = knobs.k;
-	let c = textureSampleLevel(a, s, i.uv, 0.).rgb;
-	let x = (c * c + textureSampleLevel(b, s, i.uv, 0.).rgb * k.x + textureSampleLevel(far, s, i.uv, 0.).rgb * k.y) * .72;
+	var c = textureSampleLevel(a, s, i.uv, 0.).rgb; c = c * c;
+	if (knobs.soft.x > 0.) { // a script's BlurEffect: 64 spots in a soft round patch, soft.x = its reach as a share of the picture's height
+		let size = vec2f(textureDimensions(a)); let wide = knobs.soft.x * vec2f(size.y / size.x, 1.); var w = 1.;
+		for (var n = 1.; n < 64.; n += 1.) { let r = sqrt(n / 64.); let v = textureSampleLevel(a, s, i.uv + vec2f(cos(n * 2.39996), sin(n * 2.39996)) * r * wide, 0.).rgb; let g = exp(-r * r * 2.); c += v * v * g; w += g; }
+		c /= w;
+	}
+	let x = (c + textureSampleLevel(b, s, i.uv, 0.).rgb * k.x + textureSampleLevel(far, s, i.uv, 0.).rgb * k.y) * .72;
 	let t = clamp(x * (2.51 * x + .03) / (x * (2.43 * x + .59) + .14), vec3f(0.), vec3f(1.));
 	var d = select(1.055 * pow(t, vec3f(1. / 2.4)) - .055, t * 12.92, t <= vec3f(.0031308));
 	let grey = dot(d, vec3f(.299, .587, .114));
@@ -297,11 +303,11 @@ export function openTarget(gpu, width, height, look, canvas) {
 	const tex = (format, usage, w = width, h = height) => device.createTexture({ size: [Math.max(1, w), Math.max(1, h)], format, usage })
 	const row = Math.ceil(width * 4 / 256) * 256, small = [width >> 2, height >> 2]
 	const color = tex("rgba16float", use), depth = tex("depth32float", use), b0 = tex("rgba16float", use, ...small), b1 = tex("rgba16float", use, ...small), near = tex("rgba16float", use, ...small), wide = tex("rgba16float", use, ...small), last = tex("rgba8unorm", U.RENDER_ATTACHMENT | U.COPY_SRC, ...(canvas ? [1, 1] : []))
-	const buffer = (values) => { const b = device.createBuffer({ size: 32, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }); device.queue.writeBuffer(b, 0, new Float32Array(values)); return b }
+	const buffer = (values) => { const b = device.createBuffer({ size: 48, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }); device.queue.writeBuffer(b, 0, new Float32Array(values)); return b }
 	const plain = device.createSampler({ magFilter: "linear", minFilter: "linear" })
 	const group = (a, b, k, c = b) => device.createBindGroup({ layout: gpu.postLayout, entries: [{ binding: 0, resource: a.createView() }, { binding: 1, resource: b.createView() }, { binding: 2, resource: plain }, { binding: 3, resource: { buffer: k } }, { binding: 4, resource: c.createView() }] })
 	const [threshold, , nearSize, , wideSize] = look.bloom, reach = (share) => Math.max(share * height / 4, 0.3), views = (list) => list.map((t) => t.createView())
-	const finish = buffer([0, 0, 0, 0, 1, 1, 1, 0]), uniform = (size) => device.createBuffer({ size, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST })
+	const finish = buffer([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0]), uniform = (size) => device.createBuffer({ size, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST })
 	const scene = uniform(400), cast = uniform(64), castMap = tex("depth32float", use, ...(look.shade ? [castSize, castSize] : [1, 1]))
 	return {
 		close() { for (const t of [castMap, color, depth, b0, b1, near, wide, last]) t.destroy(); this.vertices?.destroy() },
@@ -330,7 +336,7 @@ export async function render(gpu, target, draws, cam, floor = 0, grade = { contr
 	device.queue.writeBuffer(target.scene, 0, new Float32Array([...clip, ...eye, look.haze ?? 0, ...r, tx, ...u, ty, ...b, floor, near, far, cam.target[0], cam.target[2], ...look.lit, 0, ...(look.base ?? none), look.floorAlpha ?? 0, ...(look.light ?? none), look.floorHaze ?? 0, ...look.sun, look.floor ? 1 : 0,
 		...look.high, 0, ...look.low, 0, ...look.beam, 0, ...(look.shine ?? none), 0, ...(look.fog ?? none), 0, ...(look.shade ?? none), reach, ...cast]))
 	if (reach) device.queue.writeBuffer(target.cast, 0, new Float32Array(cast))
-	device.queue.writeBuffer(target.finish, 0, new Float32Array([look.bloom[1], look.bloom[3], (look.contrast ?? 0) + grade.contrast, (look.saturation ?? 0) + grade.saturation, ...grade.tint, grade.brightness]))
+	device.queue.writeBuffer(target.finish, 0, new Float32Array([look.bloom[1], look.bloom[3], (look.contrast ?? 0) + grade.contrast, (look.saturation ?? 0) + grade.saturation, ...grade.tint, grade.brightness, grade.blur ?? 0, 0, 0, 0]))
 	const { sceneGroup } = target
 
 	// what never moves goes to the graphics card once

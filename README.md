@@ -1,9 +1,9 @@
 # Heaven's Vault
 
-**How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude, in one folder you can use yourself.** Version v5. Not finished: it grows as we learn.
+**How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude, in one folder you can use yourself.** Version v6. Not finished: it grows as we learn.
 
 It is two things at once:
-- **An Obsidian vault:** 341 linked notes you can read, search and look up while you work.
+- **An Obsidian vault:** 349 linked notes you can read, search and look up while you work.
 - **A brain for Claude Code:** open this folder in Claude Code and Claude reads the rules by itself, works the way Heaven works with it, and learns **your** taste on top.
 
 It will not make a perfect animation in one try. What it does: Claude starts from hundreds of corrections that Heaven already made, so you don't have to make them again.
@@ -18,6 +18,7 @@ It will not make a perfect animation in one try. What it does: Claude starts fro
 | **Monsters** 🟢 *best with Codex* | How world bosses with a second form and a cute bouncing slime were made: picture, skeleton, body, moves that feel alive, and into Roblox | `Making Monsters.md` |
 | **Sound** 🟢 *needs Codex* | Rules for impacts, explosions and cinematic sounds, and how to design a layered sound | `06 SFX/Perfect SFX.md` |
 | **3D clothing** | How flat 2D clothes become 3D clothes on an R6 character | `07 3D Clothing/3D Clothing Method.md` |
+| **UI** | A 1:1 copier for windows from a picture, quality tips with good and bad examples, recipes to copy, free resources | `09 UI/UI Start Here.md` |
 | **Working with Claude** | The loop that gets good results, prompts to copy, and what to do when something looks bad | `How Heaven Works With Claude.md` |
 
 ## The tools in it
@@ -26,6 +27,7 @@ It will not make a perfect animation in one try. What it does: Claude starts fro
 |---|---|
 | **R6 animation kit** (`tools/`) | Builds an animation from poses, puts it on a plain R6 rig in Blender, makes pictures and 60 fps videos, and checks it: feet under the body, shoulder gaps, limbs going through each other, speed of the hit |
 | **Pose library** (`tools/pose_library.py`) | **10,462 real R6 poses.** Some are Heaven's own, some come from free-licence open sources. Search them by numbers, find the ones closest to yours, see them as pictures |
+| **UI copier** (`tools/ui-copier/`) | Measures a picture of a window and tells what is wrong with your copy: place, size and colour |
 | **Sound search** (`tools/sound_library.py`) | Makes your own sound folder searchable: "metal hit", "deep boom" |
 | **4 skills for Claude** (`skills/`) | Animation, VFX, monsters and SFX, so Claude works this way in your own game folder too |
 | **"Snap"** (`examples/`) | A full example skill: rough poses, three versions as video, and the script that makes it |

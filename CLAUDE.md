@@ -33,7 +33,8 @@ These notes come from Heaven, a Roblox developer. The person you work with is so
 | Animation | `How Claude Animates.md` (the method), `This Looks Bad.md`, `08 Animation/Make Everything Flow.md`, `How Heaven Animates.md`, and `Weapon Animation.md` if there is a weapon |
 | VFX | `tools/vfx-viewer/README.md` (check every effect there first), `01 Rules/VFX Rules.md`, `02 VFX/01 Making/Perfect VFX.md`, `CREATE.md`, `MAKING_MY_OWN.md`, and the Common Mistakes page for that type |
 | Sound | `01 Rules/SFX Rules.md`, `06 SFX/Perfect SFX.md` |
-| UI | `01 Rules/UI Rules.md` |
+| UI | `01 Rules/UI Rules.md`, `09 UI/UI Recipes.md`, `09 UI/UI Colors.md`, `09 UI/UI Quality Tips.md` (its check list, before showing) |
+| UI copied from a picture | `09 UI/UI 1 to 1 Copier.md`, with `tools/ui-copier/` (needs `pip install pillow numpy`) |
 | Scripts | `01 Rules/Scripting Rules.md` |
 | 3D clothing | `07 3D Clothing/3D Clothing Method.md` |
 | Monsters, bosses, creatures | `Making Monsters.md`, then the animation and VFX notes for its moves |

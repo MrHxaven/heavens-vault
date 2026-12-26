@@ -22,6 +22,22 @@ Claude: read this first on every job. Do the main steps in order, using the list
 7. **Learn.** The owner corrected something? Write down their words, what was wrong and what to do next time, the same day, then rebuild the vault.
 8. **Finish.** Only after a yes: save it as final, put it in the game, list the Packages. Publishing needs its own OK.
 
+## Turn it into a skill (always)
+> [!important] Heaven, 2026-12-24
+> "add that to vault aswell, to turn things into skills. Since that is better"
+
+**A page is something Claude has to remember to read. A skill loads by itself and says what to do first.** So when a kind of work keeps coming back, or its rules are spread over more than about three pages, it becomes a skill.
+
+1. **Collect:** read every page about it, in full. Not from memory.
+2. **Find where two rules fight.** Put them in one table: "what is happening now?" and which ONE rule wins. This matters most.
+3. **Keep it short.** The order of work, the table, the checks, what never to do. The skill links to the pages and opens them live, it does not copy them, or it gets old.
+4. **Say when it starts** in its description: which words, which jobs.
+5. **Test it blind.** A helper gets only the skill and an old mistake. Does it find the mistake and the right fix? What was unclear? Fix that.
+6. **Install and show it:** source in `tools/<name>/SKILL.md`, a copy in `~/.claude/skills/<name>/`, and a page in this vault.
+7. **Keep it alive:** a correction changes the skill the same day, then copy it again.
+
+Already skills: `/HeavenAnimator` ([[Heaven Animator Skill]]), `/HeavenVFX` (Heaven VFX Skill), `/HeavenSFX` ([[SFX Designer Skill]]). New ones are called `/Heaven...` too (Heaven, 2026-12-24).
+
 If the same thing misses twice, stop guessing. Ask for a key pose, a picture or a reference.
 
 ## When the owner only says "bad"
@@ -153,6 +169,7 @@ Rules: [[VFX Rules]] · [[Perfect VFX]] · [[CREATE]] · [[PREFERENCES]]
 
 ## UI
 Rules: [[UI Rules]]
+0. **Studio on HD 1080 (1920 x 1080) first, always** (Heaven, 2026-12-25). Then start.
 1. **Plan:** look at the screen next to it and copy its window, banner and sizes.
 2. **Mockup:** in the game's own look, and get a yes.
 3. **Make:** real instances in StarterGui. Scripts only find, copy and fill.

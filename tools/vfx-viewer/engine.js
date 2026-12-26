@@ -2,7 +2,7 @@
 // so frame 1.37 s costs the same as frame 0. Every rule here was measured in Roblox Studio (see README, "What was measured").
 // Forge timing (EmitDelay / EmitCount / EmitDuration) follows Forge's public docs. No Forge code is used: its licence forbids porting it.
 
-import { bend, decalsOf, ease, meshFloats, meshUrl, mixPose, picOf, poseOf, reelOf, shapeOf, sizeOf, skinOf, triangles } from "./solids.js"
+import { bend, decalsOf, ease, meshFloats, meshUrl, mixPose, picOf, poseOf, reelOf, shapeOf, sizeOf, skinOf, tilesOf, triangles } from "./solids.js"
 export { meshFloats }
 
 const Normals = ["Right", "Top", "Back", "Left", "Bottom", "Front"]
@@ -243,9 +243,11 @@ export function build(root, { seed = 1, only, skip, meshes, timeline } = {}) {
 	// a script's own camera and its ColorCorrection effects
 	const extras = timeline?.extra ?? [], eye = extras.find((n) => n.class === "Camera" && world.track(n, "CameraType")?.some(([, v]) => v === "Scriptable") && world.track(n, "CFrame"))
 	const grades = extras.filter((n) => n.class === "ColorCorrectionEffect")
-	for (const n of extras) if (/^(BlurEffect|BloomEffect|ImageLabel)$/.test(n.class)) miss(n.class)
+	for (const n of extras) if (/^(BloomEffect|ImageLabel)$/.test(n.class)) miss(n.class)
+	const blurs = extras.filter((n) => n.class === "BlurEffect")
 	const screen = (t) => {
-		const g = { contrast: 0, saturation: 0, brightness: 0, tint: [1, 1, 1] }
+		const g = { contrast: 0, saturation: 0, brightness: 0, tint: [1, 1, 1], blur: 0 }
+		for (const n of blurs) { const p = world.props(n, t); if (p.Enabled !== false && world.parent(n, t)?.class === "Lighting") g.blur = Math.max(g.blur, (p.Size ?? 24) / 1080) } // Size as pixels of a 1080 high screen: a guess, not measured
 		for (const n of grades) {
 			const p = world.props(n, t), up = world.parent(n, t)
 			if (p.Enabled === false || up?.class !== "Lighting") continue
@@ -289,7 +291,7 @@ function solidAt(layer, time) {
 		const pose = poseOf(now, world.frame(part, time))
 		if (shape.skin) pose.moment = world.attributes(part, time).Moment ?? 0
 		skin(pose)
-		for (const d of decals) { const alpha = 1 - (d.props.Transparency ?? 0); if (alpha > 0) push("ghost", picOf(d, time), mold(pose, { alpha, color: tint(d), face: face(d) }), pose) }
+		for (const d of decals) { const alpha = 1 - (d.props.Transparency ?? 0); if (alpha > 0) push("ghost", picOf(d, time), mold(pose, { alpha, color: tint(d), face: face(d), tiles: tilesOf(d, pose.size) }), pose) }
 		return out
 	}
 	const last = world.view(pair.end, time), from = poseOf(now, world.frame(part, time)), to = poseOf(last, world.frame(pair.end, time)), ends = decalsOf(last)
