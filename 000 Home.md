@@ -4,7 +4,7 @@ tags: [hub, type/hub]
 ---
 
 > [!moon-hero] Heaven's Vault
-> How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude. It grows as we learn. v6 · [[What's New]]
+> How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude. It grows as we learn. v7 · [[What's New]]
 
 > [!moon-strip] Start here
 > **What is all this?** → [[README|Everything inside]]
@@ -19,7 +19,7 @@ tags: [hub, type/hub]
 > > [[Steps For Every Job|The steps for every job]] · [[UI Rules]] · [[Scripting Rules]] · [[Maps and Styles Rules]]
 >
 > > [!moon-p3] VFX
-> > **VFX Viewer:** `tools/vfx-viewer` · [[VFX Rules]] · [[Perfect VFX]] · [[MAKING_MY_OWN|Making your own]] · [[CREATE|Step by step]] · [[Effects by Type|Effects, taken apart]] · [[VFX Preferences Index|Every correction]]
+> > **VFX Viewer:** `tools/vfx-viewer` · **Animation Viewer:** `tools/anim-viewer` · [[VFX Rules]] · [[Perfect VFX]] · [[MAKING_MY_OWN|Making your own]] · [[CREATE|Step by step]] · [[Effects by Type|Effects, taken apart]] · [[VFX Preferences Index|Every correction]]
 >
 > > [!moon-p4] Monsters
 > > [[Making Monsters|Bosses and small enemies]]

@@ -42,7 +42,7 @@ In Obsidian: *Open folder as vault*, and pick this folder.
 | **Blender** | about 900 MB | Animation, rigs, fixing poses by hand | https://www.blender.org/download/ |
 | **MCP for Blender** | 6 MB, plus `uv` 15 MB | Lets Claude work inside Blender while it is open | https://github.com/ahujasid/mcp-for-blender |
 | **Sculta** | 2 MB, plus Node.js 32 MB | Builds 3D models **without opening Blender**. Very fast | https://github.com/wrong-nebula/sculta |
-| **Deno**, **ffmpeg**, **Luau** | 42, 72 and 3 MB | Run Heaven's VFX Viewer | Steps in `tools/vfx-viewer/README.md` |
+| **Deno**, **ffmpeg**, **Luau** | 42, 72 and 3 MB | Run Heaven's VFX Viewer. The Animation Viewer only needs **Deno** | Steps in `tools/vfx-viewer/README.md` and `tools/anim-viewer/README.md` |
 | **RBXMonkey** (by Cautioned) | small | Moves animations between Blender and Roblox Studio | Search "RBXMonkey" and check that the maker is Cautioned |
 
 ### The skills

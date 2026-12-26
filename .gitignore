@@ -10,6 +10,11 @@
 /tools/vfx-viewer/modules/*
 /tools/vfx-viewer/cache/**
 /tools/vfx-viewer/out/*
+/tools/anim-viewer/live/*
+/tools/anim-viewer/notes/
+/tools/anim-viewer/fixes/
+/tools/anim-viewer/drawings/
+/tools/anim-viewer/labels/
 !keep.txt
 !/tools/vfx-viewer/cache/*/
 __pycache__/

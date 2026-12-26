@@ -7,6 +7,15 @@ Heaven keeps adding to this vault.
 
 **To update:** open the vault in Obsidian. Is there a new version? Then a window asks "Want to update the vault?". Press **Update**. `My Corrections.md`, `My Work` and your viewer list and ratings are never part of an update, so your own things stay.
 
+## v7 (2026-12-25)
+### Tell the user what's new
+- **Heaven's Animation Viewer is in the vault.** Watch an animation while Claude makes it, see alerts when a leg or arm is wrong, and fix a pose yourself by dragging it. Windows only, needs Deno. Steps: `tools/anim-viewer/README.md`.
+
+### Updates for Claude
+1. Read `tools/anim-viewer/README.md`. Offer to set it up with the person, and ask before installing Deno.
+2. Put every animation draft in it: `python tools/to_viewer.py moves.json "Name"`.
+3. Before the next version, read what the person changed in `tools/anim-viewer/fixes/` and wrote in `notes/`. Never delete those.
+
 ## v6 (2026-12-25)
 ### Tell the user what's new
 - **A UI part:** good and bad windows next to each other, ready recipes, and 140 places for free icons, plugins and textures. [[UI Start Here]]
