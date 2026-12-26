@@ -61,6 +61,7 @@
 <aside class="right"><div id="rate" hidden><h2>Your rating <small id="changed" hidden>Changed since</small></h2><div id="stars" role="group" aria-label="Stars"></div><div id="tags"></div><textarea id="note" rows="2" maxlength="2000" placeholder="Anything to change?" aria-label="Note"></textarea></div><h2>Layers <span><button class="bare" id="all">Show all</button></span></h2><input id="sift" placeholder="Find a layer" aria-label="Find a layer"><ul id="layers"></ul><div id="notes"></div><small id="version" style="color:var(--quiet)"></small></aside>
 <script type="module">
 import { addTexture, camera, keepTextures, openGpu, openStage, openTarget, render, stageTextures } from "./gpu.js"
+import { wakeNiagara } from "./niagara.js"
 import { unpack } from "./pack.js"
 import { playShow } from "./play.js"
 const $ = (id) => document.getElementById(id), view = $("view"), paper = view.getContext("webgpu")
@@ -126,7 +127,7 @@ function draw() {
 	const { draws, grade } = show.shot(time, eye, gone.size ? show.effect.layers.filter((_, id) => !gone.has(id)) : undefined, people, blender?.bodies)
 	render(gpu, target, draws, eye, show.floor, grade); frames++
 }
-const version = "3.1" // raise it with every change to the viewer
+const version = "3.3" // raise it with every change to the viewer
 $("version").textContent = `VFX Viewer v${version}`
 let frames = 0, updates = 0
 const ago = (s) => s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m` : s < 86400 ? `${Math.floor(s / 3600)}h` : `${Math.floor(s / 86400)}d`
@@ -159,6 +160,7 @@ async function open(want, again) {
 	try {
 		const got = await call("open", { entry: want })
 		if (got.choose) { cover("Pick an effect inside this file", "Or choose a script on the left and press Play with these."); entry = want; info = null; $("rate").hidden = true; setup(got.scripts); await browse(want.file); return }
+		await wakeNiagara() // Unreal effects need it; after the first time it is already awake
 		const next = playShow(unpack(got.show))
 		await Promise.all(got.textures.filter((url) => !(gpu.textures.get(url)?.texture.width > 1) || !/^(rbx|http)/.test(url)).map(fetchTexture)) // again: what was missing (1 pixel), and your own pictures, which may have changed
 		if (!again) keepTextures(gpu, new Set([...gpu.own, ...got.textures]))

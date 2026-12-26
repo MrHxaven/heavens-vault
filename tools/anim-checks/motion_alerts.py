@@ -5,8 +5,8 @@ from scipy.ndimage import uniform_filter1d
 Parts = ('Torso', 'Head', 'Right Arm', 'Left Arm', 'Right Leg', 'Left Leg')
 Spots = {'hips': (0, (0, 0, 2)), 'chest': (0, (0, 0, 3.6)), 'head': (1, (0, 0.5, 4.6)), 'right hand': (2, (1.5, 0, 2)), 'left hand': (3, (-1.5, 0, 2)), 'right foot': (4, (0.5, 0, 0)), 'left foot': (5, (-0.5, 0, 0))}
 Four = ('chest', 'head', 'right hand', 'left hand')
-Say = {'INVISIBLE WALL': 'he is moving, and then everything stops at once: quick in, slow ease out, never 0', 'FROZEN': 'nothing at all moves (fine when he is meant to freeze)', 'RULER LINE': 'a big move along a ruler: give it a little hill', 'FEET SKATE': 'a foot on the ground slides along with the body', 'NO BUILD UP': 'from standing to full speed in 5 frames: let the run build up', 'POP': 'a part jumps away in one single frame', 'STATUE': 'he travels, but nothing else on him moves', 'LEG SLIPS OUT': 'in between, the top of a leg comes out behind the back: keep it under the torso on the way too', 'LEGS THROUGH': 'in between, the tops of the legs go through each other: lead one round the other', 'ARM THROUGH BODY': 'in between, the arm goes through the chest: lead it round the body', 'ARM THROUGH HEAD': 'in between, the arm goes through the head: lead it round'}
-Maybe = ('FROZEN',)
+Say = {'INVISIBLE WALL': 'he is moving, and then everything stops at once: quick in, slow ease out, never 0', 'FROZEN': 'nothing at all moves (fine when he is meant to freeze)', 'RULER LINE': 'a big move along a ruler: give it a little hill', 'FEET SKATE': 'a foot on the ground slides along with the body', 'NO BUILD UP': 'from standing to full speed in 5 frames: let the run build up', 'POP': 'a part jumps away in one single frame', 'STATUE': 'he travels, but nothing else on him moves', 'LEG SLIPS OUT': 'in between, the top of a leg comes out behind the back: keep it under the torso on the way too', 'LEGS THROUGH': 'in between, the tops of the legs go through each other: lead one round the other', 'ARM THROUGH BODY': 'in between, the arm goes through the chest: lead it round the body', 'ARM THROUGH HEAD': 'in between, the arm goes through the head: lead it round', 'STUCK ARM': 'the arm only turns, like a clock hand: let its top slide over the shoulder, still touching the body (Heaven: about 1.2 studs in a second)'}
+Maybe = ('FROZEN', 'STUCK ARM')
 
 def runs(on, least=1):
     e = np.flatnonzero(np.diff(np.r_[0, np.asarray(on).astype(int), 0]))
@@ -81,6 +81,14 @@ def alerts(M):
         return (np.array(half) - np.abs(p - np.array(mid))).min(2).max(1)
     for k, part, half, mid, most_ in (('ARM THROUGH BODY', 0, (1, 0.5, 1), (0, 0, 3), 0.25), ('ARM THROUGH HEAD', 1, (0.58, 0.58, 0.58), (0, 0, 4.5), 0.15)):
         out[k] = runs(np.maximum(deep(2, 1, part, half, mid), deep(3, -1, part, half, mid)) > most_, 2)
+    arm = []
+    B = np.swapaxes(M[:, 0, :3, :3], 1, 2)
+    for j, s in ((2, 1), (3, -1)):
+        arm.append((np.einsum('nij,nj->ni', B, (M[:, j] @ [1.5 * s, 0, 4, 1])[:, :3] - M[:, 0, :3, 3]), np.cumsum(turned(B @ M[:, j, :3, :3]))))
+    for a in range(0, n - 59, 6):
+        top_, spun = max(arm, key=lambda x: x[1][a + 59] - x[1][a])
+        if spun[a + 59] - spun[a] > 130 and np.ptp(top_[a:a + 60], axis=0).max() < 0.5 and (np.linalg.norm(hips[a + 59, :2] - hips[a, :2]) < 1.5):
+            out['STUCK ARM'].append((a, a + 59))
     return {k: joined(v) for k, v in out.items()}
 
 def joined(r):

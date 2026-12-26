@@ -1,10 +1,11 @@
 // "Hey, there's an update! Want to update the vault?"
 // Reads vault-files.json (version, news, a fingerprint per file) from the vault's public page. Sends nothing. Changes nothing without a yes.
-const { Modal, Notice, Plugin, requestUrl, normalizePath, moment } = require("obsidian");
+const { MarkdownRenderChild, Modal, Notice, Plugin, requestUrl, normalizePath, moment } = require("obsidian");
 
 const Source = "https://raw.githubusercontent.com/MrHxaven/heavens-vault/main/";
 const List = "vault-files.json";
 const Kept = "My Work/before-update/";
+const Tokens = "My Work/tokens-saved.json"; // the Tokens Saved counter: only on this computer, off until they say yes
 
 const number = (version) => Number(String(version).replace(/\D/g, "")) || 0;
 // only plain places inside the vault, never the person's own files
@@ -76,13 +77,70 @@ class Ask extends Modal {
 	onClose() { this.contentEl.empty(); }
 }
 
+// the same sum as tools/tokens_saved.py
+function tokensSaved(d, numbers) {
+	let total = 0, without = 0;
+	for (const ai of ["claude", "codex"]) for (const [kind, [sheets, frames]] of Object.entries(d[ai] || {})) {
+		const [fixed, each] = numbers[kind][ai], studio = frames * numbers.studio[ai];
+		without += studio; total += studio - sheets * fixed - frames * each;
+	}
+	return { total, without };
+}
+
 module.exports = class VaultUpdates extends Plugin {
 	onload() {
+		this.boxes = new Set();
+		this.registerMarkdownCodeBlockProcessor("tokens-saved", (_, el, context) => {
+			const child = new MarkdownRenderChild(el), box = el.createDiv({ cls: "hv-tokens" });
+			child.onunload = () => this.boxes.delete(box);
+			context.addChild(child); this.boxes.add(box);
+			return this.showTokens();
+		});
+		for (const what of ["create", "modify"]) this.registerEvent(this.app.vault.on(what, (file) => { if (file.path === Tokens) this.showTokens(); }));
 		this.addCommand({ id: "check", name: "Is there an update?", callback: () => this.check(true) });
 		this.app.workspace.onLayoutReady(() => {
 			if (!this.app.workspace.getActiveFile()) this.app.workspace.openLinkText("000 Home", "", false);
 			this.check(false);
 		});
+	}
+
+	async tokens() {
+		try { return JSON.parse(await this.app.vault.adapter.read(Tokens)); } catch { return {}; }
+	}
+
+	async turnTokens(on) {
+		const disk = this.app.vault.adapter;
+		if (!(await disk.exists("My Work"))) await disk.mkdir("My Work");
+		await disk.write(Tokens, JSON.stringify({ ...(await this.tokens()), on }));
+		await this.showTokens();
+	}
+
+	async showTokens() {
+		const d = await this.tokens();
+		let sum = { total: 0, without: 0 };
+		try { sum = tokensSaved(d, JSON.parse(await this.app.vault.adapter.read("tools/tokens_numbers.json"))); } catch (problem) { console.error(problem); }
+		for (const box of this.boxes) {
+			box.empty();
+			const button = (text, on, cls = "") => { box.createEl("button", { text, cls }).onclick = () => this.turnTokens(on); };
+			if (d.on) {
+				box.createDiv({ cls: "hv-tokens-name", text: "Tokens saved" });
+				box.createDiv({ cls: "hv-tokens-total", text: "~" + sum.total.toLocaleString("en-US") });
+				const bar = (name, size) => {
+					const row = box.createDiv({ cls: "hv-tokens-row" });
+					row.createSpan({ text: name });
+					row.createDiv({ cls: "hv-tokens-bar" }).createDiv().style.width = (sum.without ? 100 * size / sum.without : 0) + "%";
+					row.createSpan({ text: "~" + size.toLocaleString("en-US") });
+				};
+				if (sum.without) { bar("Without the vault", sum.without); bar("With the vault", sum.without - sum.total); }
+				box.createEl("p", { text: sum.without ? "An estimate, for checking animations and effects. Counted on this computer only." : "Starts counting the next time Claude or Codex checks an animation or effect with this vault's tools." });
+				button("Turn off", false, "hv-tokens-quiet");
+			} else if (d.on === false) button("Turn on the Tokens Saved counter", true, "hv-tokens-quiet");
+			else {
+				box.createDiv({ cls: "hv-tokens-name", text: "Want a built-in Tokens Saved counter?" });
+				box.createEl("p", { text: "It shows here about how many tokens this vault saved you. It stays on this computer." });
+				button("Yes, turn it on", true, "hv-yes"); button("No thanks", false);
+			}
+		}
 	}
 
 	async mine() {

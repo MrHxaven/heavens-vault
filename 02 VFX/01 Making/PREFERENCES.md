@@ -188,3 +188,27 @@ Scope: all effects. Never use 12362700003 or 12362700915, and never put 12362768
 - Good examples (`ServerStorage.GearModels`): Whirlwind Scythe, Zyra Tri Scythe, Champion Scythe. How they do it: `WEAPON_AURA_STUDY.md`, "The owner's player gears".
 - The shaft's light follows the shaft, its bend too.
 - Tool: `follow()` in `made/weapons/aura_kit.py` bends a beam along the blade and stops when it would leave it by more than 0.12 studs.
+
+## P-247: a 1:1 copy starts with the hidden-things check (2026-12-26)
+Heaven: "would it also be better to re-check with very smaller pixels incase u miss something tiny, like a faint wind or smth" and "add that to the vfx 1:1 checker, if there isnt one, add it. ask codex if there's any other ideas to find anything hidden".
+- **Scope:** every 1:1 copy of an effect.
+- Run `tools/vfx-check/check.py hidden` before building and `compare` after every round. It really found things the eye missed: faint wind rings, flame tails and dark smoke in the Yin Yang Beam.
+- Heaven picks what gets copied ("imma find them") and wants 1:1, not our own version of it. Study only, never in the game.
+
+## P-248: a copy from Unity or Unreal is made of real pieces (2026-12-26)
+Heaven: "real 1:1 copies of vfx that can actually be used. Last time u used a flat image".
+- **Scope:** every effect taken from another engine.
+- Real ParticleEmitters, Beams and Trails that can be edited in Studio. Never one flat picture book of the whole effect. A picture book for one single particle (one fire cloud) is fine.
+- What real pieces cannot do is left out and named, never hidden.
+
+## P-249: every 1:1 ends with a human review (2026-12-26)
+Heaven: "New for EVERY 1:1, in vault & skill. Add the human review, afterwards pretty much Claude & Codex eyes arent perfect, so afterwards let the person tell u exactly whats missing so it can be closer to a 1:1, and keep asking till they give the green light."
+- **Scope:** every 1:1 copy: effects, UI, scenes, all of it.
+- After my own checks: show theirs next to mine, ask "What is still missing or different?", fix exactly that, show again, ask again. Only a clear green light ends it.
+- What they saw and `tools/vfx-check` missed becomes a new check.
+
+## P-250: keep the pictures I paint, and use moving pictures on meshes (2026-12-26)
+Heaven: "Also save these textures cause they can be useful for later, and also I heard about animated mesh textures those sound amazing, and probably could help a lot".
+- **Scope:** every picture I paint myself, and every beam, tube, ring or shell that should look right from all sides.
+- Painted pictures go in `vfx-library/own-textures/` with a line in its `INDEX.md`. Look there first.
+- **Animated mesh textures, two ways that work in Roblox:** (1) slide it: `Decal.UVOffset` on a script. A Decal smears past its edge (Forge's docs), so the picture holds the pattern **twice** and each mesh piece shows **half** of it; slide from 0 to half, start again. (2) swap frames: Forge's mesh flipbooks (numbered pictures or mesh shapes). `made/yin-yang-beam-real` uses the first. The VFX Viewer plays both since v3.3. Way 1 is not tried in Studio yet.

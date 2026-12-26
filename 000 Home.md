@@ -4,7 +4,14 @@ tags: [hub, type/hub]
 ---
 
 > [!moon-hero] Heaven's Vault
-> How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude. It grows as we learn. v10 · [[What's New]]
+> How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude. It grows as we learn. v11 · [[What's New]]
+
+> [!moon-strip] Saves you tokens
+> This vault saves about **18,000 tokens every time Claude checks an animation**, and about **25,000 for an effect**. It uses heavily optimized alternatives to opening Studio and Blender. The graphs are at the bottom of this page.
+
+```tokens-saved
+The Tokens Saved counter shows here when this vault's plugins are on.
+```
 
 > [!moon-strip] Start here
 > **What is all this?** → [[README|Everything inside]]
@@ -35,3 +42,41 @@ tags: [hub, type/hub]
 >
 > > [!moon-p8] UI
 > > [[UI Start Here|All pages]] · [[UI 1 to 1 Copier|1:1 copier]] · [[UI Quality Tips|Quality tips]] · [[UI Recipes|Recipes]] · [[UI Colors|Colors]] · [[Free UI Resources|Free resources]]
+
+## What it saves
+
+**Tokens to check one change** (lower is better)
+
+```text
+ANIMATION, 8 frames
+Without the vault  ██████████████ ~20,300
+With the vault     ██ ~2,300        9x less
+
+EFFECT, 12 frames
+Without the vault  ████████████████████ ~30,500
+With the vault     ████ ~5,300      6x less
+```
+
+**Time to see one change** (lower is better)
+
+```text
+ANIMATION
+Blender            ████████████████████ 4.6 s
+Roblox Studio      ███ 0.6 s
+Animation Viewer   █ 0.2 s
+
+EFFECT
+Roblox Studio      ████████████████████ 10 s
+VFX Viewer         █████ 2.4 s
+```
+
+**Building 12 small 3D models** (tokens, measured by the maker of Sculta)
+
+```text
+Blender            ████████████████████ 294,661
+Sculta             ██████ 84,551    3.5x less
+```
+
+"Without" is Claude looking in Roblox Studio, one screenshot per frame. "With" is one picture sheet from this vault's own tools. The numbers are estimates from Heaven's PC (2026-12-26), and they are only for **checking** a change: making the animation or effect costs tokens either way. Several frames in one Studio screenshot would cost less too. Sculta is made by [wrong-nebula](https://github.com/wrong-nebula/sculta), not by Heaven.
+
+**Made for Claude, works with Codex too.** The vault was made and tested with Claude Code. Codex can use the same notes and tools (it starts at `AGENTS.md`), but Heaven has not made whole animations with it. Checking a change with Codex took about 8x fewer tokens for an animation, and 3x fewer for an effect.

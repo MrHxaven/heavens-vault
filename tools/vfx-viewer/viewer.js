@@ -6,7 +6,8 @@ import { decodePng, encodePng } from "./png.js"
 import { search } from "./search.js"
 import { exists, frames, openShow, saveVideo, soundOf, words } from "./show.js"
 import { putOnShelf } from "./shelf.js"
-import { bakeTexture, readRecipe } from "./texture.js"
+import { countSheet } from "./tokens.js"
+import { bakeTexture, faults, readRecipe } from "./texture.js"
 
 const help = `deno run -A viewer.js <effect file> [options]        .rbxl .rbxm or Forge .fx.json
   --path Workspace.Folder.Effect   which effect inside the file
@@ -80,6 +81,7 @@ if (plain[0] === "texture") {
 		const recipe = readRecipe(file), t = bakeTexture(recipe, file.replace(/[^/]*$/, "")), png = file.replace(/\.tex\.json$/i, "") + ".png", step = t.width / 256, name = png.replace(/^.*\//, "")
 		Deno.writeFileSync(png, encodePng(t, 9))
 		console.log(png)
+		for (const wrong of faults(recipe, t)) console.log(`    look: ${wrong}`)
 		if (t.width < 256) continue
 		// on black, tinted fire orange at glow strength, and as black smoke on grey
 		for (const [label, back, tint, gain] of [[`${name} ${recipe.grid ?? 1}x${recipe.grid ?? 1}`, 0, null, 1], ["glowing", 14, [255, 150, 50], 2.2], ["dark", 150, [10, 8, 14], 1]]) {
@@ -128,7 +130,7 @@ const own = ["yaw", "pitch", "zoom", "fov", "eye", "target"].some((k) => k in op
 // half of the picture sheet's moments fall before half of the layers are over
 const ends = effect.layers.filter((l) => l.end > 0).map((l) => l.end).sort((a, b) => a - b), bend = show.lead ? 1 : Math.min(Math.max(Math.log2(length / (ends[ends.length >> 1] ?? length)), 1.2), 3)
 
-const name = (options.path ?? plain[0].replace(/^.*[/\\]/, "").replace(/(\.fx)?\.\w+$/, "")).split(".").pop().replace(/[^\w-]+/g, "-"), dir = outFolder(name), made = []
+const name = (options.path ?? plain[0].replace(/^.*[/\\]/, "").replace(/(\.fx|\.niagara)?\.\w+$/, "")).split(".").pop().replace(/[^\w-]+/g, "-"), dir = outFolder(name), made = []
 for (const stageName of stages) {
 	const stage = openStage(gpu, stageName), target = openTarget(gpu, width, height, stage)
 	const moments = options.at ? numbers(options.at) : Array.from({ length: 12 }, (_, i) => round(length * ((i + 0.5) / 12) ** bend, 3))
@@ -137,6 +139,7 @@ for (const stageName of stages) {
 	const save = (file, bytes) => { Deno.writeFileSync(file, bytes); made.push(file) }
 	if (tiles.length === 1) save(`${dir}${stageName}-${moments[0]}s.png`, encodePng(tiles[0]))
 	else save(`${dir}${stageName}-sheet.png`, sheet(tiles, tiles.length <= 4 ? 2 : 3))
+	countSheet(tiles.length)
 
 	if (options.parts && stageName === stages[0]) {
 		const w = 320, h = 180, little = openTarget(gpu, w, h, stage), alone = [], names = []
@@ -170,7 +173,7 @@ if (options.layers) for (const l of effect.layers) {
 	console.log(l.kind === "particle" ? `${l.path}\n    delay ${round(l.delay)} runs ${round(l.duration)} count ${l.particles.length} life ${p.Lifetime.map((x) => round(x))} size ${p.Size.map((k) => `${round(k[0])}:${round(k[1], 1)}`).join(" ")} speed ${p.Speed.map((x) => round(x, 1))} bright ${round(p.Brightness, 1)} glow ${round(p.LightEmission)} z ${round(p.ZOffset, 1)} ${p.Orientation} grid ${l.grid.join("x")} ${p.Texture.replace(/\D/g, "")}` : `${l.path}\n    ${l.kind} delay ${round(l.delay)} for ${round(l.duration)}`)
 }
 const count = (kind) => effect.layers.filter((l) => l.kind === kind).length, copies = [...pictures].filter(([, x]) => x.source === "thumbnail").length, gone = [...pictures].filter(([, x]) => x.source === "missing").map(([url]) => url)
-console.log(`${name}: ${count("particle")} emitters, ${count("beam")} beams, ${count("trail")} trails, ${count("solid")} parts or meshes, ${round(length)} s, floor ${round(floor)}, ${round((performance.now() - started) / 1000)} s to make`)
+console.log(`${name}: ${count("particle") + count("unreal")} emitters, ${count("beam")} beams, ${count("trail")} trails, ${count("solid")} parts or meshes, ${round(length)} s, floor ${round(floor)}, ${round((performance.now() - started) / 1000)} s to make`)
 if (copies) console.log(`${copies} of ${pictures.size} textures are 700 px copies (the originals need a login)`)
 if (gone.length) console.log(`MISSING textures: ${gone.join(" ")}`)
 if (timeline?.cut) console.log(`the script was still going after ${options.length ?? 8} s: --length for more`)

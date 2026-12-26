@@ -2,6 +2,7 @@
 // so frame 1.37 s costs the same as frame 0. Every rule here was measured in Roblox Studio (see README, "What was measured").
 // Forge timing (EmitDelay / EmitCount / EmitDuration) follows Forge's public docs. No Forge code is used: its licence forbids porting it.
 
+import { openNiagara } from "./niagara.js"
 import { bend, decalsOf, ease, meshFloats, meshUrl, mixPose, picOf, poseOf, reelOf, shapeOf, sizeOf, skinOf, tilesOf, triangles } from "./solids.js"
 export { meshFloats }
 
@@ -111,6 +112,7 @@ export function assetsOf(root, timeline) {
 		n.children.forEach(walk)
 	}
 	walk(root)
+	root.niagara?.emitters.forEach((e) => textures.add(e.look.texture))
 	for (const n of timeline?.extra ?? []) if (!n.parent) walk(n)
 	for (const mine of timeline?.tracks.values() ?? []) for (const [k, list] of Object.entries(mine)) for (const [, v] of list) if (typeof v === "string" && /^rbx|asset|\.(obj|skin|png)$/i.test(v)) (k === "MeshId" ? meshes : textures).add(v)
 	return { textures: [...textures].filter(Boolean), meshes: [...meshes].filter(Boolean) }
@@ -188,6 +190,7 @@ function worldOf(timeline, base) {
 
 // ---------------------------------------------------------------- building the effect
 export function build(root, { seed = 1, only, skip, meshes, timeline } = {}) {
+	if (root.niagara) return buildNiagara(root, { seed, only, skip })
 	const layers = [], notShown = {}, sizes = [], miss = (what) => (notShown[what] = (notShown[what] || 0) + 1)
 	// a root attachment or emitter still needs the part it sits in
 	let host = null
@@ -259,6 +262,16 @@ export function build(root, { seed = 1, only, skip, meshes, timeline } = {}) {
 	const eyeAt = eye && ((t) => { const { CFrame, FieldOfView } = world.props(eye, t); return CFrame && { frame: CFrame, fov: FieldOfView ?? 70 } })
 	return { layers, notShown, length, screen, eyeAt, ground, parts: sizes, loops: layers.some((l) => l.loops) }
 }
+// an Unreal effect: every emitter is one layer, its particles come from the Rust in niagara/
+function buildNiagara(root, { seed, only, skip }) {
+	const play = openNiagara(root.niagara, { seed }), has = (words, path) => words?.some((w) => path.includes(w)), notShown = {}
+	const layers = root.niagara.emitters.map((e, i) => {
+		const [from, till] = play.spans[i], loops = play.loops && till > play.length - 0.1
+		return { kind: "unreal", node: { name: e.name }, path: `${root.name}.${e.name}`, texture: e.look.texture, rows: (time, cam) => play.rows(i, time, cam), delay: Math.max(from, 0), duration: 0, end: Math.max(till, 0), loops, order: i, drawn: e.look.drawn !== false }
+	}).filter((l) => l.drawn && (!only || has(only, l.path)) && !has(skip, l.path))
+	for (const n of play.notes) notShown[n] = 1
+	return { layers, notShown, length: play.loops ? 5 : play.length, screen: () => ({ contrast: 0, saturation: 0, brightness: 0, tint: [1, 1, 1], blur: 0 }), eyeAt: null, ground: root.niagara.ground ?? null, parts: [], loops: play.loops }
+}
 // the stretches of time when something is switched on by its Enabled property
 function lit(world, node, end) {
 	const out = []
@@ -291,7 +304,7 @@ function solidAt(layer, time) {
 		const pose = poseOf(now, world.frame(part, time))
 		if (shape.skin) pose.moment = world.attributes(part, time).Moment ?? 0
 		skin(pose)
-		for (const d of decals) { const alpha = 1 - (d.props.Transparency ?? 0); if (alpha > 0) push("ghost", picOf(d, time), mold(pose, { alpha, color: tint(d), face: face(d), tiles: tilesOf(d, pose.size) }), pose) }
+		for (const d of decals) { const alpha = 1 - (d.props.Transparency ?? 0); if (alpha > 0) push("ghost", picOf(d, time), mold(pose, { alpha, color: tint(d), face: face(d), tiles: tilesOf(d, pose.size), move: d.props.UVOffset, zoom: d.props.UVScale, oneSided: now.props.DoubleSided === false }), pose) }
 		return out
 	}
 	const last = world.view(pair.end, time), from = poseOf(now, world.frame(part, time)), to = poseOf(last, world.frame(pair.end, time)), ends = decalsOf(last)
@@ -444,6 +457,11 @@ export function drawAt(effect, time, cam) {
 	for (const layer of effect.layers) {
 		if (layer.kind === "solid") {
 			for (const s of solidAt(layer, time)) draws.push({ ...s, depth: dot(sub(s.origin, cam.eye), cam.back), order: layer.order, layer })
+			continue
+		}
+		if (layer.kind === "unreal") {
+			const data = layer.rows(time, cam)
+			if (data.length) draws.push({ kind: "particle", texture: layer.texture || "white", data, depth: dot(sub([0, 0, 0], cam.eye), cam.back), order: layer.order, layer })
 			continue
 		}
 		if (time < layer.from || time >= layer.till || !layer.world.alive(layer.node, time)) continue

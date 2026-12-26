@@ -1,9 +1,9 @@
 # Heaven's Vault
 
-**How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude, in one folder you can use yourself.** Version v10. Not finished: it grows as we learn.
+**How Heaven makes Roblox animations, cutscenes, effects, monsters, sounds and 3D clothing with Claude, in one folder you can use yourself.** Version v11. Not finished: it grows as we learn.
 
 It is two things at once:
-- **An Obsidian vault:** 349 linked notes you can read, search and look up while you work.
+- **An Obsidian vault:** 354 linked notes you can read, search and look up while you work.
 - **A brain for Claude Code:** open this folder in Claude Code and Claude reads the rules by itself, works the way Heaven works with it, and learns **your** taste on top.
 
 It will not make a perfect animation in one try. What it does: Claude starts from hundreds of corrections that Heaven already made, so you don't have to make them again.
@@ -21,6 +21,47 @@ It will not make a perfect animation in one try. What it does: Claude starts fro
 | **UI** | A 1:1 copier for windows from a picture, quality tips with good and bad examples, recipes to copy, free resources | `09 UI/UI Start Here.md` |
 | **Working with Claude** | The loop that gets good results, prompts to copy, and what to do when something looks bad | `How Heaven Works With Claude.md` |
 
+## What it saves
+The vault has heavily optimized alternatives to opening Studio and Blender for every little change.
+
+**Tokens to check one change** (lower is better)
+
+```text
+ANIMATION, 8 frames
+Without the vault  ██████████████ ~20,300
+With the vault     ██ ~2,300        9x less
+
+EFFECT, 12 frames
+Without the vault  ████████████████████ ~30,500
+With the vault     ████ ~5,300      6x less
+```
+
+**Time to see one change** (lower is better)
+
+```text
+ANIMATION
+Blender            ████████████████████ 4.6 s
+Roblox Studio      ███ 0.6 s
+Animation Viewer   █ 0.2 s
+
+EFFECT
+Roblox Studio      ████████████████████ 10 s
+VFX Viewer         █████ 2.4 s
+```
+
+**Building 12 small 3D models** (tokens, measured by the maker of Sculta)
+
+```text
+Blender            ████████████████████ 294,661
+Sculta             ██████ 84,551    3.5x less
+```
+
+"Without" is Claude looking in Roblox Studio, one screenshot per frame. "With" is one picture sheet from this vault's own tools. The numbers are estimates from Heaven's PC (2026-12-26), and they are only for **checking** a change: making the animation or effect costs tokens either way. Several frames in one Studio screenshot would cost less too. Sculta is made by [wrong-nebula](https://github.com/wrong-nebula/sculta), not by Heaven.
+
+**Made for Claude, works with Codex too.** The vault was made and tested with Claude Code. Codex can use the same notes and tools (it starts at `AGENTS.md`), but Heaven has not made whole animations with it. Checking a change with Codex took about 8x fewer tokens for an animation, and 3x fewer for an effect.
+
+**Tokens Saved counter:** the home page can count about how many tokens the vault saved you. It asks first, and it stays on your computer.
+
 ## The tools in it
 
 | Tool | What it does |
@@ -28,6 +69,7 @@ It will not make a perfect animation in one try. What it does: Claude starts fro
 | **R6 animation kit** (`tools/`) | Builds an animation from poses, puts it on a plain R6 rig in Blender, makes pictures and 60 fps videos, and checks it: feet under the body, shoulder gaps, limbs going through each other, speed of the hit |
 | **Pose library** (`tools/pose_library.py`) | **10,462 real R6 poses.** Some are Heaven's own, some come from free-licence open sources. Search them by numbers, find the ones closest to yours, see them as pictures |
 | **UI copier** (`tools/ui-copier/`) | Measures a picture of a window and tells what is wrong with your copy: place, size and colour |
+| **Picture sheet** (`tools/picture_sheet.py`) | Many frames of an animation in one picture, so the AI can check it with few tokens |
 | **Sound search** (`tools/sound_library.py`) | Makes your own sound folder searchable: "metal hit", "deep boom" |
 | **4 skills for Claude** (`skills/`) | Animation, VFX, monsters and SFX, so Claude works this way in your own game folder too |
 | **"Snap"** (`examples/`) | A full example skill: rough poses, three versions as video, and the script that makes it |
@@ -75,15 +117,15 @@ Press **Update** and it gets only the files that changed. Press **Later** and it
 - The effects, textures and sounds themselves. The notes explain them; the files belong to Heaven or to the packs they came from. `Downloads.md` has free sound bundles you may use. An id in a note is not permission to use it.
 - The animation files from other people that the notes study. Only what was measured in them. (The pose library is separate: some poses are Heaven's own, some come from free-licence open sources.)
 
-## Fair use
-Learn from it, and use what you learn in your own games and animations. Please don't sell the vault or post it somewhere else as your own: share the link instead. The poses are there to start from, not to copy frame by frame. Credits: `Credits.md`.
+## License
+The whole license is in `LICENSE.md`. In short: use the vault, and what you make with it, in your own games, videos and commissions. Reposting is fine when the link goes to Heaven's own page, https://mrheavengpt.com. Don't sell the vault and don't put it on your own page. The poses are there to start from, not to copy frame by frame. Credits: `Credits.md`.
 
 ## What it can't do
 Not made yet, or not part of this vault:
 
 | | |
 |---|---|
-| **UI** | ❌ Only a page of Heaven's own rules, no method |
+| **UI** | Copies a window from a picture 1:1, with recipes. No ready-made UI kit |
 | **Map building** | ❌ Only a few rules, no kits |
 | **Scripting and game systems** | ❌ Only style rules. No game code is included |
 | **R15 characters** | ❌ Everything is made for R6 |

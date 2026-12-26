@@ -7,7 +7,7 @@ Heaven, 2026-12-23: "make a check list and imma tell u 0 to 10, on each remake a
 ## Before a remake goes out, for every main pose
 - [ ] 0. **Which loved pose did I look at for this one?** Name it. No answer = no pose. And the film goes into the viewer only through `show.py`.
 - [ ] 0b. **Copying or studying a pose? Did I draw the boxes on the picture first?** (Heaven: "maybe drawing the boxes") White end of the arm = hand = orange D of the template, and it has to point the same way as in the picture.
-- [ ] 0c. **R6 template on:** can I read which way every block looks? F forward, D = hand and sole.
+- [ ] 0c. **R6 template on:** can I read which way every block looks? F forward, D = hand and sole. An arm has no F: where is the elbow (U), where is the hand (D)?
 - [ ] 1. **The gingerbread check is on and says yes** (no cookie frame at all, on every frame of the film).
 - [ ] 2. **My own pose:** Heaven's poses and the clips are only to LOOK at ("cant use my poses, u can use it to view"). Say in one line why theirs works, then pose it myself.
 - [ ] 3. **Not flat to the camera:** chest turned, no arm straight out to the side, no star, **no X** (Heaven drew one over The Tap v3: both arms and both legs shoot away from the chest to four corners). Also not when he leans. The guard stops it now.
@@ -19,7 +19,8 @@ Heaven, 2026-12-23: "make a check list and imma tell u 0 to 10, on each remake a
 - [ ] 4c3. **Does it make sense to stand like this?** Ask it for every copied pose too. No = fix it to a normal stand.
 - [ ] 4e. **Is anybody "just standing there"?** (Heaven) Name in one line what the calm one is doing and what he thinks of the other one. No line = no pose.
 - [ ] 4f. **One pose = one body.** Two fighters are two poses: show and judge them one by one (Heaven numbered them 1 and 2).
-- [ ] 4d. **Does somebody have aura here?** Then he stands straight and calm, half turned, arms may simply hang (this beats 4), and the other one is crooked. Never both half bent.
+- [ ] 4c2. **Exaggerated?** The pose is right, then pushed a little too much, and it got better by it (Heaven, 2026-12-26).
+- [ ] 4d. **Does somebody have aura here?** Is it cool, AND does it fit this animation (Heaven, 2026-12-26)? There are tons of ways. One of them: he stands straight and calm, half turned, arms may simply hang (this beats 4), and the other one is crooked. Never both half bent.
 - [ ] 5. **The legs carry him:** one foot under the weight, the back leg points straight back, no Lego legs.
 - [ ] 6. **One line through the body:** from the back foot to the head or the fist.
 - [ ] 7. **You can read it small:** two bodies, not one lump, face or fist not hidden.

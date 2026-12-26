@@ -86,6 +86,7 @@ struct Out { @builtin(position) at: vec4f, @location(0) uv: vec2f, @location(1) 
 }
 @fragment fn fs(i: Out) -> @location(0) vec4f {
 	let tex = textureSample(pic, smp, i.uv);
+	if (i.glow.y > 1.5 && dot(i.normal, scene.eye.xyz - i.world) < 0.) { discard; } // DoubleSided false: Roblox does not draw the back
 	let n = normalize(i.normal); let toSun = normalize(scene.sun.xyz); let sun = max(dot(n, toSun), 0.) * sunlit(i.world, n);
 	let shine = pow(max(dot(n, normalize(toSun + normalize(scene.eye.xyz - i.world))), 0.), 60.) * min(sun * 8., 1.) * select(1., 0., i.glow.y > .5);
 	let pic = toLinear(tex.rgb / max(tex.a, 1e-4));

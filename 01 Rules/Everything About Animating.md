@@ -53,7 +53,8 @@ When two things fight each other, the higher one wins. A clean check list never 
 2. **Every part has its own key times.** The whole body never stops on one frame. Heaven's files have 12 to 26 different sets of key times in one animation.
 3. **Everything flows together** like one person: hips first, then the chest, then head and arms 2 to 8 frames later, the weapon last.
 4. **Who is he?** Theme and personality in one line before the first pose. You see it in the stance, the waiting, the head and the free hand.
-5. **Aura** (= cool) when the moment asks for it. Not every skill needs it.
+5. **Exaggeration = a little too much, to improve the pose** (Heaven, 2026-12-26, very important: "exaggeration pretty much a little too much to improve the pose").
+5b. **Aura = how cool it looks AND how well it fits the animation** (Heaven, 2026-12-26, very important: "aura" pretty much how cool smth looks and how well it fits into an animations there's tons of ways to make smth like cool). Not every skill needs it.
 6. **Semi-realistic:** weight, swinging a little past, sinking back. Nothing just stops.
 7. **Always 60 fps.**
 8. **No hit freezes, no slow motion.** The body carries the weight of the blow on into the next move.
@@ -126,12 +127,33 @@ Blocks inside each other are fine. A corner that pokes out through another block
 
 **An arm goes back the way it came** (Heaven, 2026-12-24, hair flip of a skill). After a big swing the arm returns along its own path into the idle, it never takes the long way round, or it spins. The body keeps moving where the arm stops.
 
-### Aura and exaggeration (Heaven, 2026-12-24: "none of your poses match at all")
+### What exaggeration and aura ARE (Heaven, 2026-12-26: "these are veyr important")
+> [!important] Heaven
+> exaggeration pretty much a little too much to improve the pose
+>
+> "aura" pretty much how cool smth looks and how well it fits into an animations there's tons of ways to make smth like cool
+
+**Exaggeration**
+- Pose it right first, then push it **a little too much**. It is there to make the pose **better**: if the pose gets worse or reads as another action, it was too much. (The second half is my reading.)
+
+**Aura: two questions, and both need a yes**
+1. Does it look cool?
+2. Does it fit **this** animation, this character, this moment? Cool but out of place is no aura.
+- There are **tons of ways** to be cool. "One straight, one crooked" below is only one of them, never the recipe for everything. New ways go in this list when Heaven shows or says them.
+
+### Aura and exaggeration, what was measured (Heaven, 2026-12-24: "none of your poses match at all")
 - **Draw the boxes on the picture first**, then pose. The white end is the hand.
 - **Aura = the difference between the two:** one straight and still, half turned (not a doll flat to the camera), arms hanging; the other crooked, low, with his whole body in it. Never both half bent. (My reading of six measured moments of the two minute fight.)
 - **Calm is not nothing** ("1 is just standing there"): the calm one does one small thing that shows what he thinks of the other.
 - **Exaggerate the lean and the step, not the crouch:** 40 degrees and feet 3.5 apart, hips still around 2.0.
-- All rigs wear **Heaven's R6 template**: red front, blue back, green his right, yellow his left, light blue up, orange down (hand and sole).
+- All rigs wear **Heaven's R6 template**: red front, blue back, green his right, yellow his left, light blue up, orange down (hand and sole). **The arms are plain grey, only the elbow (light blue U) and the hand (orange D) are marked** (Heaven's cheat code for arms, 2026-12-26). Read an arm by those two ends.
+- **An arm looks the same on all four sides, so take the side with the least twist** (Heaven, 2026-12-26: "most times its gonna be impossible to tell if the arm is actually in the front so sometimes u can cheat"). Two limits:
+	- It never spins out of control. Watch the way back into the idle, that is where it happens.
+	- **Never teleport the hand into the right position at the last second** ("big no no", "its very ugly"). It really moves there.
+	- An arm that holds something can't use this, the weapon shows the side.
+	- **It swings, it does not roll** (Heaven, 2026-12-26: "way too much rotation ion think my arms ever twisted that much"). Their arms roll about 4 degrees a second, 35 is already a lot. **Never more than 70 degrees in one move** ("i never move prolly more than 70* on an arm"), and never while the arm is not going anywhere. This is only about **spinning**, the arm round its own length. **Swings are free**: Heaven's go up to 172 degrees in punches, spins, throws and ults.
+- **The head sits on a neck** (Heaven, 2026-12-26: "the head is terriblely wrong"). It never stands upright by itself on a body that hangs or lies. The chest turns first, the head adds at most about 55 degrees to the side and 32 up or down. Alert: NECK BENT.
+- **A landing:** feet down, the hips sink in within 7 frames, then he pushes back up (Heaven's back flip). Never fold into a heap and stay there.
 
 ## 4. Timing
 - **A hit is a 5-frame burst inside a turn that never stops.** At the contact 60% of the turn is done, 40% comes after it.
@@ -144,6 +166,28 @@ Blocks inside each other are fine. A corner that pokes out through another block
 - A dash or a reaction: the pose is there by frame 3 to 5, the rest settles.
 - One move takes Heaven about 30 frames per hit, so you can see it.
 - **Don't smooth a hit or a grip.** The hit gets soft and the hand slides off.
+
+### Pacing as a number (Heaven, 2026-12-26)
+> [!important] Heaven on my first MVP scene
+> "the pacing is horrible" ... "nothing smooth, its like a in-out style"
+
+**What I did wrong:** ten moments in 5.7 seconds, all equally long, like a metronome. The joke got a quarter of a second. Every move was cut into three short keys and all body parts started and stopped together.
+
+**The number**, from scenes Heaven judged (`python tools/anim/pose-board/pacing.py <film>`):
+
+| Scene | Heaven | Seconds per moment | Calm time to read it |
+|---|---|---|---|
+| The Stuck Can v4 | perfect | 1.02 | .61 |
+| This Big v2 | perfect | 1.00 | .57 |
+| The Stuck Can v1 | incredibly slow | 2.43 | .77 |
+| MVP v1 | the pacing is horrible | .57 | .12 |
+| Lucky Seven v2 | way too fast | .37 | .00 |
+
+- **About 1 second per story moment (.8 to 1.5), and about half a second of calm in it to understand it.** The joke gets the longest look.
+- Too many moments? Take one out, don't squeeze them.
+- Smooth: one long move per pose (30 to 50 frames in a calm scene), the head leaves first, the parts leave 7 to 19 frames apart, one floating or breathing wave under everything. Only the hit is sudden.
+- It knows only five verdicts, and only scenes with one or two people. It finds bad pacing, it does not prove good pacing.
+- Tried and left out, because Heaven's perfect films score the same as the bad ones: moves per second, longest against shortest, all parts together (Codex's idea).
 
 ## 5. Idles
 - **One pose with attitude that only breathes.** No gestures. Arms close, straight up unless the character says otherwise.

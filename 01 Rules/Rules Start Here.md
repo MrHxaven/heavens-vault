@@ -10,6 +10,7 @@ Every standing rule the owner has given. Each one links to the memory note it ca
 - [[Anti Gingerbread]]
 - [[Bad Poses]]
 - [[Claude Poses]]
+- [[Cool Ideas]]
 - [[Creativity And Magic In A Fight]]
 - [[Everything About Animating]]
 - [[Learning Emotion And Personality In An Animation]]

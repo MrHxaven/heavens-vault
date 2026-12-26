@@ -22,6 +22,20 @@ Claude: read this first on every job. Do the main steps in order, using the list
 7. **Learn.** The owner corrected something? Write down their words, what was wrong and what to do next time, the same day, then rebuild the vault.
 8. **Finish.** Only after a yes: save it as final, put it in the game, list the Packages. Publishing needs its own OK.
 
+## Every 1:1 copy: human review
+> [!important] Heaven, 2026-12-26
+> "Claude & Codex eyes arent perfect, so afterwards let the person tell u exactly whats missing so it can be closer to a 1:1, and keep asking till they give the green light."
+
+1. The checks pass? That is not the end. **Only the person can say it is 1:1.**
+2. Show theirs next to mine, playing or full size. Say what I already know is different.
+3. Ask: **"What is still missing or different?"** Make it easy: name the moments or pieces with numbers, so "3 is too thin" is enough.
+4. Write their answer down word for word as a list. Fix every line of it, and only that.
+5. Run the checks again, show it again, **ask again**.
+6. Stop only at a clear green light ("green light", "perfect", "it's 1:1"). Silence, "ok" or a new question is not a green light: say it still waits for their review.
+7. Something they saw and the checks did not? Teach it to the checker, so it is found by itself next time.
+
+For effects see also `tools/vfx-check`, for UI [[UI 1 to 1 Copier]].
+
 ## Turn it into a skill (always)
 > [!important] Heaven, 2026-12-24
 > "add that to vault aswell, to turn things into skills. Since that is better"

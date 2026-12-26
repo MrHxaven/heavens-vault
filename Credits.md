@@ -3,6 +3,8 @@ tags: [credits]
 ---
 # Credits
 
+What you may do with the vault itself is in [[LICENSE]].
+
 - **Notes, corrections and the "Snap" animation:** Heaven, written down with Claude.
 - **Kick reference used for "Snap":** Raymond Schlitter, SLYNYRD, Pixelblog 53 "Punches and Kicks": https://www.slynyrd.com/blog/2024/11/25/pixelblog-53-punches-and-kicks
 - **The pose library:** some poses are Heaven's own, some come from free-licence open sources.

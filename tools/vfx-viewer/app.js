@@ -90,7 +90,7 @@ const look = (v, t) => (v.own && show.scriptCamera(t)) || camera({ target: v.tar
 // one socket per window: it says when the open effect was saved again, when another one was made or saved (Live), and when the window is gone
 let windows = 0, closing
 // this program was changed: start the new one and send the window there. If the new one cannot start, stay
-const codeTime = () => newest([...Deno.readDirSync(".")].filter((f) => /\.(js|luau|html)$/.test(f.name)).map((f) => f.name))
+const codeTime = () => newest([...Deno.readDirSync(".")].filter((f) => /\.(js|luau|html|wasm)$/.test(f.name)).map((f) => f.name))
 let started = codeTime(), moving = false
 async function move(socket, time) {
 	moving = true; started = time
@@ -116,13 +116,14 @@ function watch(socket) {
 	socket.onmessage = ({ data }) => { hangUp?.(); hangUp = data === "blender on" ? listen((news) => socket.readyState === 1 && socket.send(`blender ${JSON.stringify(news)}`)) : null }
 	socket.onclose = () => { hangUp?.(); clearInterval(timer); if (!--windows) closing = setTimeout(() => Deno.exit(), 4000) } // a reload comes straight back
 }
-const Shared = new Set(["blender.js", "engine.js", "gpu.js", "pack.js", "play.js", "solids.js"]) // the code the window draws with
+const Shared = new Set(["blender.js", "engine.js", "gpu.js", "niagara.js", "pack.js", "play.js", "solids.js"]) // the code the window draws with
 
 const server = Deno.serve({ hostname: "127.0.0.1", port: 0, onListen: () => {} }, async (request) => {
 	const { pathname } = new URL(request.url), [, given, what] = pathname.split("/")
 	if (given !== key) return new Response("not found", { status: 404 })
 	if (!what) return new Response(Deno.readTextFileSync("app.html"), { headers: { "content-type": "text/html; charset=utf-8" } })
 	if (Shared.has(what)) return new Response(Deno.readTextFileSync(what), { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-store" } })
+	if (what === "niagara.wasm") return new Response(Deno.readFileSync(what), { headers: { "content-type": "application/wasm", "cache-control": "no-store" } })
 	if (what === "watch") { const { socket, response } = Deno.upgradeWebSocket(request); socket.onopen = () => watch(socket); return response }
 	try {
 		if (what === "texture") { const { url } = await request.json(), p = show?.pictures.get(url) ?? stagePictures.get(url); if (!p) throw new Error("no such picture"); return new Response(p.data, { headers: { "x-size": `${p.width} ${p.height}` } }) }

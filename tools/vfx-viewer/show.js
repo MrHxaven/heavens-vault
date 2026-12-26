@@ -3,6 +3,7 @@ import { loadMeshes, loadTextures } from "./assets.js"
 import { openEffect } from "./effect.js"
 import { assetsOf, tidy } from "./engine.js"
 import { addTexture, inFlight, render, stageTextures } from "./gpu.js"
+import { wakeNiagara } from "./niagara.js"
 import { playShow } from "./play.js"
 import { runScript } from "./script.js"
 
@@ -34,6 +35,7 @@ function castOf(file) {
 export async function openShow(gpu, file, options) { const loaded = await loadShow(gpu, file, options); return { ...loaded, ...playShow(loaded) } }
 export async function loadShow(gpu, file, { path, script = null, press, length, seed = 1, floor, only, skip, stages = [], opened } = {}) {
 	const notes = new Set(), { root, pathOf } = opened ?? openEffect(file, path, (w) => notes.add(w))
+	if (root.niagara) await wakeNiagara()
 	let code = null
 	const want = script === false ? null : script ?? scriptBeside(file)
 	if (want && exists(want)) code = { name: want.replace(/^.*[/\\]/, "").replace(/\.luau$/, ""), source: Deno.readTextFileSync(want) }

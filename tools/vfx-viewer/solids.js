@@ -141,14 +141,14 @@ const linear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
 export const meshFloats = 16
 // a Texture repeats every StudsPerTile, a Decal fills the side once
 export const tilesOf = (d, size) => { if (d.class !== "Texture") return undefined; const side = Sides[typeof d.props.Face === "string" ? ["Right", "Top", "Back", "Left", "Bottom", "Front"].indexOf(d.props.Face) : d.props.Face ?? 5], long = (way) => way.reduce((sum, v, i) => sum + Math.abs(v) * size[i], 0); return [long(side[1]) / (d.props.StudsPerTileU ?? 2), long(side[2]) / (d.props.StudsPerTileV ?? 2)] }
-// decal: { color, alpha, face, tiles } puts a picture on it instead of the part's own surface
+// decal: { color, alpha, face, tiles, move, zoom } puts a picture on it instead of the part's own surface. move and zoom: Decal.UVOffset and UVScale, spot * zoom + move (the docs' own words)
 export function triangles(shape, pose, decal) {
 	const { position: at, rotation: r } = pose.frame, wide = shape.hi.map((v, i) => Math.max(v - shape.lo[i], 1e-6)), mid = shape.lo.map((v, i) => (v + shape.hi[i]) / 2)
 	const special = shape.file && shape.special, size = shape.head ? [pose.size[2], pose.size[1], pose.size[2]] : pose.size
 	const k = special ? pose.scale : wide.map((w, i) => size[i] / w * (shape.special ? pose.scale[i] : 1))
 	const color = (decal ? decal.color : pose.color.map((c, i) => (shape.special ? c * pose.tint[i] : c))).map(linear), alpha = decal ? decal.alpha : pose.alpha
-	const side = decal && !shape.file ? Sides[decal.face] : null, [tu, tv] = decal?.tiles ?? [1, 1], out = new Float32Array(shape.tris.length * meshFloats)
-	const [ax, ay, az] = at, [r0, r1, r2, r3, r4, r5, r6, r7, r8] = r, [kx, ky, kz] = k, [mx, my, mz] = special ? [0, 0, 0] : mid, [ox, oy, oz] = pose.offset, [red, green, blue] = color, neon = pose.neon && !decal ? 1 : 0, onTop = decal ? 1 : 0
+	const side = decal && !shape.file ? Sides[decal.face] : null, [tu, tv] = decal?.tiles ?? [1, 1], [mu, mv] = decal?.move ?? [0, 0], [zu, zv] = decal?.zoom ?? [1, 1], out = new Float32Array(shape.tris.length * meshFloats)
+	const [ax, ay, az] = at, [r0, r1, r2, r3, r4, r5, r6, r7, r8] = r, [kx, ky, kz] = k, [mx, my, mz] = special ? [0, 0, 0] : mid, [ox, oy, oz] = pose.offset, [red, green, blue] = color, neon = pose.neon && !decal ? 1 : 0, onTop = decal ? (decal.oneSided ? 2 : 1) : 0
 	const ix = 1 / (kx || 1e-6), iy = 1 / (ky || 1e-6), iz = 1 / (kz || 1e-6)
 	const flat = shape.flat ??= Float32Array.from(shape.tris.flat())
 	let o = 0
@@ -157,9 +157,9 @@ export function triangles(shape, pose, decal) {
 		for (let v = i; v < i + 24; v += 8) {
 			const x0 = flat[v], y0 = flat[v + 1], z0 = flat[v + 2], x = (x0 - mx) * kx + ox, y = (y0 - my) * ky + oy, z = (z0 - mz) * kz + oz, nx = flat[v + 3] * ix, ny = flat[v + 4] * iy, nz = flat[v + 5] * iz, l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1
 			out[o] = ax + r0 * x + r1 * y + r2 * z; out[o + 1] = ay + r3 * x + r4 * y + r5 * z; out[o + 2] = az + r6 * x + r7 * y + r8 * z
-			out[o + 3] = side ? (0.5 + x0 * side[1][0] + y0 * side[1][1] + z0 * side[1][2]) * tu : flat[v + 6]
+			out[o + 3] = (side ? (0.5 + x0 * side[1][0] + y0 * side[1][1] + z0 * side[1][2]) * tu : flat[v + 6]) * zu + mu
 			out[o + 4] = (r0 * nx + r1 * ny + r2 * nz) / l; out[o + 5] = (r3 * nx + r4 * ny + r5 * nz) / l; out[o + 6] = (r6 * nx + r7 * ny + r8 * nz) / l
-			out[o + 7] = side ? (0.5 - x0 * side[2][0] - y0 * side[2][1] - z0 * side[2][2]) * tv : flat[v + 7]
+			out[o + 7] = (side ? (0.5 - x0 * side[2][0] - y0 * side[2][1] - z0 * side[2][2]) * tv : flat[v + 7]) * zv + mv
 			out[o + 8] = red; out[o + 9] = green; out[o + 10] = blue; out[o + 11] = alpha; out[o + 12] = neon; out[o + 13] = onTop
 			o += meshFloats
 		}

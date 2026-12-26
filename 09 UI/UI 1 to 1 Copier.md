@@ -46,8 +46,21 @@ What the checker said about it:
    Every ❌ says what is wrong and by how much. Fix it, then go back to step 5.
 7. **Look at the overlay yourself.** The numbers don't see text, icons, corners or gradients. Blurry double edges mean something moved.
 8. **Show** the picture and the copy next to each other, plus the overlay. Say what is not the same and why.
+9. **Human review.** Ask what is still missing, fix exactly that, show it again, ask again. See below.
+
+## Human review (every time)
+The checker measures, but eyes miss things: Claude's and Codex's too. So the person who asked has the last word.
+
+1. The checks pass? That is not the end. **Only the person can say it is 1:1.**
+2. Show theirs next to mine, playing or full size. Say what I already know is different.
+3. Ask: **"What is still missing or different?"** Make it easy: name the moments or pieces with numbers, so "3 is too thin" is enough.
+4. Write their answer down word for word as a list. Fix every line of it, and only that.
+5. Run the checks again, show it again, **ask again**.
+6. Stop only at a clear green light ("green light", "perfect", "it's 1:1"). Silence, "ok" or a new question is not a green light: say it still waits for their review.
+7. Something they saw and the checks did not? Teach it to the checker, so it is found by itself next time.
 
 ## When is it 1:1?
+- [ ] **The person gave the green light.** Nothing else counts as finished.
 - [ ] Every piece is ✅: place and size within 0.5% of the screen, and the right colour.
 - [ ] The overlay has no double edges.
 - [ ] Same font or the closest one, same text size, same outline.

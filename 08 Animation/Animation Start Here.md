@@ -11,6 +11,8 @@ How you animate, measured from your own files, clips and videos, so Claude's ani
 - [[Open Source Animations]]: 25 free animations, measured next to yours and mine: what my hits were missing, and how a good kick works
 - [[Weapon Animation]]: how each weapon type moves: greatsword, scythe, spear, bow and more
 - [[Arm Movement]]: how arms swing: the C-shaped arc and the fake elbow, measured
+- [[Unique Motions And Transitions]]: motions and transitions out of your 143 clips, and nine steps for an idea without a reference
+- [[Detector Ideas]]: 109 ideas for trails, lasers, lines and boxes, tested on your clips against mine
 - Pose Board: 136 real poses as pictures, by moment: start every pose here
 - Movement Cards: 34 movements limb by limb, both fighters, from the wind-up to the rest
 - [[How To Make A Cutscene]]: your steps, shots, camera, cuts, how long, the kill, and the check list

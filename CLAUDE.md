@@ -11,7 +11,8 @@ These notes come from Heaven, a Roblox developer. The person you work with is so
 3. **Newer, or the file is missing:** read every version they have not seen yet. No file, but `My Corrections.md` or `My Work/` exists? Then they come from an older version.
    - **Tell the user what's new:** a few short lines in plain words, from that part of the page. Say what they can do now, not which files changed. A first-time user gets a short welcome instead, and then the questions in `Downloads.md` ("For Claude: how to ask"). **The very first question is always: do you have Obsidian?**
    - **Updates for Claude:** do the steps in that part yourself.
-4. Write the version into `My Work/vault-version.txt`, so you only tell them once.
+4. **The Tokens Saved counter.** No `My Work/tokens-saved.json`? Ask once: "Want a built-in Tokens Saved counter? It shows on the home page about how many tokens this vault saved you, and it stays on this computer." Yes: `python tools/tokens_saved.py on`. No: `python tools/tokens_saved.py off`. It counts by itself, never add to it by hand.
+5. Write the version into `My Work/vault-version.txt`, so you only tell them once.
 
 ## Every job
 1. Follow `01 Rules/Steps For Every Job.md`: understand, plan, make, check, fix, show, learn, finish.
@@ -52,6 +53,7 @@ World: x = right, y = forward, z = up; floor 0, hips 2, head 4. 60 fps. A pose i
 - `example_snap.py`: a full skill from start to finish. **Copy it for a new skill.** `python tools/example_snap.py moves.json`
 - `pose_kit.py`: `body`, `leg`, `arm`, `head` make a pose from directions; `floor` stands it on the ground; `support` tells if a foot is under the weight (below -0.35 = both legs behind, fix it).
 - `flow_kit.py`: `run` and `sharp` make the curves between poses, `shoulders` closes shoulder gaps, `checks` prints clipping, floor and gaps.
+- `picture_sheet.py`: 8 frames of a move in one picture, without Blender. **Look at this first, it costs the fewest tokens:** `python tools/picture_sheet.py moves.json sheet.png`. Open Blender or Studio only for what it can't show.
 - `measure.py`: the fastest frame, stops, legs, gaps and clipping of a whole move. Run it on every move.
 - `ClaudeR6.blend` + `moves_to_claude_rig.py`: puts the moves on a plain R6 rig. `blender -b tools/ClaudeR6.blend --python tools/moves_to_claude_rig.py -- moves.json Snap snap.blend`
 - `look.py`: pictures from the front, side and back, or a video. `blender -b snap.blend --python tools/look.py -- pictures` or `-- snap.mp4`. **Always look at them yourself before showing the person.**

@@ -1,0 +1,6 @@
+{
+ "studio": { "claude": 2540, "codex": 2040 },
+ "animation": { "claude": [755, 190], "codex": [755, 170] },
+ "vfx": { "claude": [418, 411], "codex": [418, 650] },
+ "about": "studio = one frame looked at in Roblox Studio (a code step and a screenshot). animation and vfx = one picture sheet: a fixed part, and a part per frame. Measured 2026-12-26: Claude from its own logs, Codex's pictures with codex exec and its code steps taken over from Claude. Estimates."
+}

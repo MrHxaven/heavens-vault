@@ -7,22 +7,28 @@ Stick, Deep = (1.0, 0.25)
 def jab(T, A, s):
     m = np.linalg.inv(T) @ A
     return max((min(1 - abs(q[0]), 0.5 - abs(q[1]), 1 - abs(q[2] - 3)) for q in ((m @ [1.5 * s, 0, z, 1])[:3] for z in np.linspace(2, 2 + Stick, 41))))
-Maybe = {'BOTH U FREE': 'he stands, but no U is hiding under the torso: nothing carries him, bring one leg back under', 'HIGH ELBOW': 'an elbow above the shoulder while both are far out', 'CROSSED FEET': "the feet stand on each other's side", 'TWISTED LEG': 'a leg looks more than 75 degrees away from the chest', 'HEAD TURN': 'the head looks more than 80 degrees away from the chest', 'LEANS FAR': 'more than 55 degrees forward or 40 to the side'}
+Maybe = {'BOTH U FREE': 'he stands, but no U is hiding under the torso: nothing carries him, bring one leg back under', 'HIGH ELBOW': 'an elbow above the shoulder while both are far out', 'CROSSED FEET': "the feet stand on each other's side", 'TWISTED LEG': 'a leg looks more than 75 degrees away from the chest', 'HEAD TURN': 'the head looks more than 80 degrees away from the chest', 'NECK BENT': 'the head stands on the chest in a way no neck can: turn the chest to look, not only the head', 'LEANS FAR': 'more than 55 degrees forward or 40 to the side'}
+Neck, Side = (60, 35)
+
+def neck_bent(T, H):
+    u = T[:3, 2]
+    return np.degrees(np.arccos(np.clip(u @ H[:3, 2], -1, 1))) > Neck or abs(np.degrees(np.arcsin(np.clip(u @ H[:3, 0], -1, 1)))) > Side
 
 def maybe(M):
     T, H, RA, LA, RL, LL = M
     inv = np.linalg.inv(T)
     own = lambda m, *q: (inv @ m @ [*q, 1])[:3]
     low = min(((m @ [s + x, y, z, 1])[2] for m, s in ((RL, 0.5), (LL, -0.5)) for x in (-0.5, 0.5) for y in (-0.5, 0.5) for z in (0, 2)))
+    bent = ['NECK BENT'] if neck_bent(T, H) else []
     if low >= 0.3 or T[2, 2] <= 0.5:
-        return []
+        return bent
     f = T[:2, 1]
     turned = lambda m: np.linalg.norm(m[:2, 1]) > 0.4 and abs(np.degrees(np.arctan2(f[0] * m[1, 1] - f[1] * m[0, 1], f @ m[:2, 1]))) > 75
     r, l = (own(RA, 1.5, 0, 4), own(LA, -1.5, 0, 4))
     face = (inv @ H)[:2, 1]
     asin = lambda x: np.degrees(np.arcsin(np.clip(x, -1, 1)))
     on = {'BOTH U FREE': u_stands(T, RL, LL) and (not (u_hidden(T, RL, 1) or u_hidden(T, LL, -1))), 'HIGH ELBOW': min(r[0], -l[0]) > 1.5 and max(r[2], l[2]) > 4, 'CROSSED FEET': own(LL, -0.5, 0, 0)[0] - own(RL, 0.5, 0, 0)[0] > 0.3, 'TWISTED LEG': turned(RL) or turned(LL), 'HEAD TURN': abs(np.degrees(np.arctan2(*face))) > 80, 'LEANS FAR': asin(-T[2, 1]) > 55 or abs(asin(T[2, 0])) > 40}
-    return [k for k, x in on.items() if x]
+    return bent + [k for k, x in on.items() if x]
 
 def alerts(M):
     T, _, RA, LA, RL, LL = M

@@ -29,3 +29,19 @@
 .heavens-update .hv-wrong { margin: 0 0 16px; padding: 10px 14px; border-left: 2px solid #cf7868; background: rgba(207, 120, 104, .1); }
 @media (max-width: 480px) { .heavens-update .hv-sky { height: 150px; } .heavens-update .hv-body { padding: 14px 20px 22px; } .heavens-update .hv-cat { left: 20px; width: 72px; height: 72px; } }
 @media (prefers-reduced-motion: reduce) { .heavens-update .hv-cat { animation: none; } .heavens-update .hv-moon::after { transition: none; } }
+/* the Tokens Saved counter on the home page */
+.hv-tokens { padding: 18px 22px; border: 1px solid rgba(214, 218, 226, .2); border-radius: 4px; background: #0c0d10; color: #c9ccd2; }
+.hv-tokens-name { font-size: 15px; color: #f4f2ea; }
+.hv-tokens-total { margin: 2px 0 12px; font: 300 42px/1.15 "Segoe UI Variable Display", "Segoe UI", var(--font-interface); color: #e6d9a6; font-variant-numeric: tabular-nums; }
+.hv-tokens-row { display: grid; grid-template-columns: 130px 1fr 90px; gap: 12px; align-items: center; margin: 6px 0; font-size: 13px; }
+.hv-tokens-row > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.hv-tokens-bar { height: 10px; border-radius: 2px; background: rgba(214, 218, 226, .1); }
+.hv-tokens-bar > div { height: 100%; border-radius: 2px; background: #8b9099; }
+.hv-tokens-row:nth-of-type(4) .hv-tokens-bar > div { background: #e6d9a6; }
+.hv-tokens p { margin: 10px 0 14px; font-size: 13px; color: #a3a8b0; }
+.hv-tokens button { height: 36px; margin-right: 10px; padding: 0 18px; border: 1px solid rgba(214, 218, 226, .26); border-radius: 2px; background: transparent; box-shadow: none; color: #c9ccd2; cursor: pointer; }
+.hv-tokens button.hv-yes { background: #e6d9a6; border-color: #e6d9a6; color: #17150c; font-weight: 600; }
+.hv-tokens button.hv-tokens-quiet { height: 30px; padding: 0 12px; font-size: 12px; color: #a3a8b0; }
+.hv-tokens button:hover { border-color: #e6d9a6; }
+.hv-tokens button:focus-visible { outline: 2px solid #f4f2ea; outline-offset: 2px; }
+@media (max-width: 480px) { .hv-tokens-row { grid-template-columns: 1fr 70px; } .hv-tokens-bar { grid-column: 1 / -1; grid-row: 2; } }

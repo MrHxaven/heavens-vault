@@ -25,6 +25,11 @@ const parse = (text) => JSON.parse(text.replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|
 function readFx(file, warn, chain = []) {
 	if (chain.includes(file)) throw new Error(`imports go round in a circle: ${[...chain, file].join(" > ")}`)
 	const doc = parse(Deno.readTextFileSync(file))
+	if (doc.niagara === 1) { // an Unreal effect (tools/engine-to-roblox/unreal.py makes these): niagara/ plays it, as one node
+		const folder = file.replace(/[^/\\]*$/, "")
+		for (const { look } of doc.emitters) if (look.texture) look.texture = folder + look.texture
+		return { name: doc.name, class: "Niagara", props: {}, attributes: {}, children: [], parent: null, ref: {}, niagara: doc }
+	}
 	if (doc.vfxforge !== 1) throw new Error(`${file}: needs "vfxforge": 1`)
 	const folder = file.replace(/[^/\\]*$/, "")
 	const make = (raw, parent) => {
@@ -93,7 +98,7 @@ export function openEffect(file, path, warn = () => {}, read) {
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
 const Kinds = {
 	NumberSequence: ["Size", "Transparency", "Squash", "WidthScale"], NumberRange: ["Lifetime", "Speed", "Rotation", "RotSpeed", "FlipbookFramerate"],
-	Vector2: ["SpreadAngle"], Vector3: ["Acceleration", "Position", "Orientation", "Scale", "Offset", "VertexColor", "size"], Content: ["Texture", "MeshId", "TextureID", "TextureId"],
+	Vector2: ["SpreadAngle", "UVOffset", "UVScale"], Vector3: ["Acceleration", "Position", "Orientation", "Scale", "Offset", "VertexColor", "size"], Content: ["Texture", "MeshId", "TextureID", "TextureId"],
 	int: ["Segments", "FlipbookSizeX", "FlipbookSizeY"],
 }
 // enums on parts, by their Studio number

@@ -1,6 +1,6 @@
 // The animation viewer as a window for the owner. This part finds the films and keeps the fixed poses; app.html draws and edits. Runs on this computer only.
 const here = decodeURIComponent(new URL(".", import.meta.url).pathname.replace(/^\/(\w:)/, "$1"))
-const project = here.replace(/tools\/anim-viewer\/$/, ""), fixDir = `${here}fixes/`, noteDir = `${here}notes/`, drawDir = `${here}drawings/`, labelDir = `${here}labels/`
+const project = here.replace(/tools\/anim-viewer\/$/, ""), fixDir = `${here}fixes/`, noteDir = `${here}notes/`, drawDir = `${here}drawings/`, labelDir = `${here}labels/`, momentDir = `${here}moments/`
 const Folders = ["tools/anim-viewer/live", "tools/anim-viewer/examples", "My Work"] // where raw animations lie; live = what Claude is working on right now
 const Parts = ["Torso", "Head", "Right Arm", "Left Arm", "Right Leg", "Left Leg"]
 const key = crypto.randomUUID() // other web pages must not reach the files behind this window
@@ -30,11 +30,13 @@ function mustBeFilm(file) { // only a film inside our folders, without walking t
 	let s; try { s = typeof file === "string" && Folders.some((dir) => file.startsWith(`${dir}/`)) && !/(^|[\\/])\.\.?([\\/]|$)/.test(file) && file.endsWith(".json") && Deno.statSync(project + file) } catch { /* gone */ }
 	if (!s || s.size <= 5000 || isFilm(file, s.mtime.getTime()) === false) throw new Error("That animation is not there any more."); return file
 }
-const plain = (file) => file.replace(/\.json$/, "").replace(/[^\w-]+/g, "_"), fixFile = (file) => `${fixDir}${plain(file)}.json`, noteFile = (file) => `${noteDir}${plain(file)}.md`, drawFile = (file) => `${drawDir}${plain(file)}.json`, labelFile = (file) => `${labelDir}${plain(file)}.json`
+const plain = (file) => file.replace(/\.json$/, "").replace(/[^\w-]+/g, "_"), fixFile = (file) => `${fixDir}${plain(file)}.json`, noteFile = (file) => `${noteDir}${plain(file)}.md`, drawFile = (file) => `${drawDir}${plain(file)}.json`, labelFile = (file) => `${labelDir}${plain(file)}.json`, momentFile = (file) => `${momentDir}${plain(file)}.json`
 const noteOf = (file) => { try { return Deno.readTextFileSync(noteFile(file)) } catch (e) { if (e instanceof Deno.errors.NotFound) return ""; throw e } }
 const fixesOf = (file, what = "frames") => { try { return JSON.parse(Deno.readTextFileSync(fixFile(file)))[what] ?? {} } catch (e) { if (e instanceof Deno.errors.NotFound) return {}; throw e } }
 const drawnOn = (file) => { try { return JSON.parse(Deno.readTextFileSync(drawFile(file))).lines ?? [] } catch (e) { if (e instanceof Deno.errors.NotFound) return []; throw e } }
 const labelsOf = (file) => { try { return JSON.parse(Deno.readTextFileSync(labelFile(file))).labels ?? [] } catch (e) { if (e instanceof Deno.errors.NotFound) return []; throw e } }
+const momentsOf = (file) => { try { return JSON.parse(Deno.readTextFileSync(momentFile(file))).moments ?? null } catch (e) { if (e instanceof Deno.errors.NotFound) return null; throw e } }
+const isMoment = (m) => m && typeof m === "object" && Number.isInteger(m.at) && m.at >= 0 && typeof m.name === "string" && m.name.length <= 80 && ["", "fast", "good", "slow"].includes(m.say)
 const isLabel = (l) => l && typeof l === "object" && /^\d$/.test(l.who) && [0, 1, 2, 3].includes(l.row) && Number.isInteger(l.from) && Number.isInteger(l.to) && l.from >= 0 && l.to >= l.from && typeof l.word === "string" && l.word.length > 0 && l.word.length <= 60
 const isLine = (l) => l && typeof l === "object" && /^\d:/.test(l.part) && Parts.includes(l.part.slice(2)) && Number.isInteger(l.frame) && Array.isArray(l.points) && l.points.length > 1 && l.points.length <= 20000 && l.points.every((p) => Array.isArray(p) && p.length === 4 && p.every(Number.isFinite))
 const isPose = (p) => p && typeof p === "object" && Object.entries(p).every(([n, m]) => /^\d:/.test(n) && Parts.includes(n.slice(2)) && Array.isArray(m) && m.length === 4 && m.every((r) => Array.isArray(r) && r.length === 4 && r.every(Number.isFinite)))
@@ -43,7 +45,7 @@ const Calls = {
 	list: () => films(),
 	scores: () => { try { return JSON.parse(Deno.readTextFileSync(`${here}scores.json`)) } catch (e) { if (e instanceof Deno.errors.NotFound) return {}; throw e } }, // made by tools/anim/pose-board/scores.py
 	fights: () => { try { return JSON.parse(Deno.readTextFileSync(`${here}fight-mode.json`)) } catch (e) { if (e instanceof Deno.errors.NotFound) return {}; throw e } }, // made by tools/anim/pose-board/fight_mode.py
-	open: ({ file }) => ({ film: JSON.parse(Deno.readTextFileSync(project + mustBeFilm(file))), fixes: fixesOf(file), was: fixesOf(file, "was"), note: noteOf(file), lines: drawnOn(file), labels: labelsOf(file) }),
+	open: ({ file }) => ({ film: JSON.parse(Deno.readTextFileSync(project + mustBeFilm(file))), fixes: fixesOf(file), was: fixesOf(file, "was"), note: noteOf(file), lines: drawnOn(file), labels: labelsOf(file), moments: momentsOf(file) }),
 	note({ file, text }) {
 		mustBeFilm(file); if (typeof text !== "string" || text.length > 100000) throw new Error("This note is too long.")
 		Deno.mkdirSync(noteDir, { recursive: true }); Deno.writeTextFileSync(`${noteFile(file)}.new`, text); Deno.renameSync(`${noteFile(file)}.new`, noteFile(file)); return {}
@@ -52,6 +54,11 @@ const Calls = {
 	labels({ file, labels }) {
 		mustBeFilm(file); if (!Array.isArray(labels) || labels.length > 2000 || !labels.every(isLabel)) throw new Error("what you set is not whole")
 		Deno.mkdirSync(labelDir, { recursive: true }); const to = labelFile(file); Deno.writeTextFileSync(`${to}.new`, JSON.stringify({ film: file, saved: new Date().toISOString(), labels })); Deno.renameSync(`${to}.new`, to); return {}
+	},
+	// moments: where the owner says a story moment starts, and how its pace feels: { at (frame), name, say: "", "fast", "good" or "slow" }. Read by tools/anim/pose-board/pacing.py
+	moments({ file, moments }) {
+		mustBeFilm(file); if (!Array.isArray(moments) || moments.length > 500 || !moments.every(isMoment)) throw new Error("these moments are not whole")
+		Deno.mkdirSync(momentDir, { recursive: true }); const to = momentFile(file); Deno.writeTextFileSync(`${to}.new`, JSON.stringify({ film: file, saved: new Date().toISOString(), moments })); Deno.renameSync(`${to}.new`, to); return {}
 	},
 	// lines: what the owner drew over a film, with the time of every point: { part, frame, points: [[milliseconds, x, y, z], ...] }
 	draw({ file, lines }) {

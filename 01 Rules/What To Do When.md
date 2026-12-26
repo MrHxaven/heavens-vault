@@ -94,6 +94,12 @@ Studied in 24 punches of the two minute fight, five of them built again:
 ## What to do about AURA and COPYING A POSE (Heaven, 2026-12-24)
 > "I guess this a good time to learn some exageration & aura. cuz none of your poses match at all" ... "think ik might help is maybe drawing the boxes"
 
+> [!important] Heaven, 2026-12-26: "these are veyr important"
+> Exaggeration: "exaggeration pretty much a little too much to improve the pose"
+> Aura: "aura" pretty much how cool smth looks and how well it fits into an animations there's tons of ways to make smth like cool
+
+So: pose it right, then push it a little too much. And ask twice: is it cool, and does it fit here? Everything below is only what I measured in one video, one way of many.
+
 **To copy or study a pose, draw the boxes on the picture first**, all 12 edges of every block, also behind other blocks. Then pose. By eye alone nothing matched.
 - **Which end is the hand:** the white end. A white square = the fist points at us, so the orange D of the template has to show there. On the first try 5 arms ran the wrong way in depth although their outline fitted.
 - **Where the foot points:** look for the toe cap.
